@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>House of Growth — Mood Board (What · Why · How)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=Caveat:wght@600&family=Playfair+Display:wght@500;700&family=Poppins:wght@400;600&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<script src="moodboard-images/images.js"></script>
+<style>
+  :root{--cream:#f7f1e8;--paper:#fffdf8;--ink:#2b2420;--muted:#7a6d62;--terra:#c8643b;--gold:#d9a441;--green:#3f6b4f;--plum:#7b4b6a;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,sans-serif;background:var(--cream);color:var(--ink);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+  header{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--paper);border-bottom:1px solid #e8dccb;z-index:50}
+  .brand{font-family:Fraunces,serif;font-size:22px;font-weight:700}
+  .brand small{font-family:Inter;font-size:12px;color:var(--muted);font-weight:500;margin-left:8px}
+  .tools{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{border:1px solid #e0d2bf;background:#fff;padding:7px 12px;border-radius:8px;font:600 12.5px Inter;cursor:pointer;color:var(--ink)}
+  .btn:hover{background:#f3e9dc}
+  .btn.primary{background:var(--terra);color:#fff;border-color:var(--terra)}
+  .btn.drawio{background:#f08705;color:#fff;border-color:#f08705}
+  #wrap{flex:1;overflow:auto;position:relative}
+  #board{position:relative;width:3400px;height:3700px;background-image:radial-gradient(#d9cbb7 1px,transparent 1px);background-size:24px 24px}
+  .zone{position:absolute;border:2px dashed;border-radius:22px;pointer-events:none}
+  .zone h2{position:absolute;top:-22px;left:24px;background:var(--cream);padding:4px 14px;font-family:Fraunces,serif;font-size:30px}
+  .zone p{position:absolute;top:22px;left:28px;font-size:13px;color:var(--muted)}
+  .item{position:absolute;cursor:grab;border-radius:12px;box-shadow:0 6px 18px rgba(60,40,20,.15);transition:box-shadow .15s}
+  .item:hover{box-shadow:0 10px 28px rgba(60,40,20,.25)}
+  .item.dragging{cursor:grabbing;box-shadow:0 18px 40px rgba(60,40,20,.35);transform:rotate(-1deg)}
+  .item.selected{outline:3px solid var(--terra);outline-offset:2px}
+  .note{background:var(--paper);padding:14px 16px;border-top:6px solid var(--terra);overflow:hidden}
+  .note .t{font-family:Fraunces,serif;font-weight:700;font-size:17px;margin-bottom:6px}
+  .note .b{font-size:13px;line-height:1.5;white-space:pre-wrap;color:#4a3f37}
+  .sticky{background:#fde68a;padding:14px;font-family:Caveat,cursive;font-size:24px;line-height:1.15;border-radius:4px;transform:rotate(-1.5deg)}
+  .sticky .t{display:none}.sticky .b{white-space:pre-wrap}
+  .photo{background:#fff;padding:8px 8px 30px}
+  .photo img{width:100%;height:calc(100% - 4px);object-fit:cover;border-radius:6px;display:block;pointer-events:none}
+  .photo .cap{position:absolute;bottom:6px;left:10px;right:10px;font-family:Caveat,cursive;font-size:20px;text-align:center}
+  .photo .missing{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#efe5d6;color:var(--muted);font-size:12px;border-radius:6px;text-align:center;padding:10px}
+  .ctrl{position:absolute;top:-12px;right:-12px;display:none;gap:4px}
+  .item:hover .ctrl{display:flex}
+  .ctrl span{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .rs{position:absolute;right:0;bottom:0;width:16px;height:16px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 50%,rgba(0,0,0,.25) 50%);border-bottom-right-radius:12px}
+  [contenteditable=true]{outline:2px dashed var(--gold);cursor:text}
+  .modal{position:fixed;inset:0;background:rgba(40,30,20,.45);display:none;align-items:center;justify-content:center;z-index:100}
+  .modal .box{background:var(--paper);border-radius:14px;padding:22px;width:420px}
+  .box h3{font-family:Fraunces,serif;margin-bottom:12px}
+  .box label{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin:10px 0 4px}
+  .box input,.box textarea,.box select{width:100%;padding:9px;border:1px solid #e0d2bf;border-radius:8px;font:13px Inter}
+  .box .row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+  .sticky{border-left:7px solid #e5b84a}
+  #stylebar{position:fixed;top:72px;right:16px;width:250px;background:var(--paper);border:1px solid #e0d2bf;border-radius:14px;padding:14px;box-shadow:0 10px 30px rgba(60,40,20,.2);z-index:60;display:none;font-size:12px}
+  #stylebar h4{font-family:Fraunces,serif;font-size:15px;margin-bottom:8px;display:flex;justify-content:space-between}
+  #stylebar h4 span{cursor:pointer;color:var(--muted)}
+  #stylebar label{display:flex;justify-content:space-between;align-items:center;margin:7px 0;color:var(--muted);font-weight:600}
+  #stylebar select,#stylebar input[type=number]{width:120px;padding:4px;border:1px solid #e0d2bf;border-radius:6px;font:12px Inter}
+  #stylebar input[type=color]{width:40px;height:26px;border:none;background:none;cursor:pointer}
+  #stylebar .sw{display:flex;gap:5px;margin:4px 0 8px}
+  #stylebar .sw i{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px #ccc}
+  .marquee{position:absolute;border:1.5px dashed #c8643b;background:rgba(200,100,59,.08);z-index:99999;pointer-events:none}
+  #rtb{position:fixed;display:none;gap:4px;align-items:center;background:#2b2420;padding:6px;border-radius:10px;z-index:300;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  #rtb select,#rtb button{background:#3d342e;color:#f7f1e8;border:none;border-radius:6px;padding:5px 8px;font:12px Inter;cursor:pointer}
+  #rtb button:hover{background:#c8643b}
+  #rtb label{color:#f7f1e8;font:700 13px Inter;display:flex;align-items:center;gap:2px;padding:0 4px;cursor:pointer}
+  #rtb input[type=color]{width:22px;height:22px;border:none;background:none;cursor:pointer}
+  .b ul{padding-left:18px}
+  .hint{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:var(--ink);color:#f7f1e8;font-size:12px;padding:7px 16px;border-radius:99px;opacity:.85;pointer-events:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">House of Growth <small>Mood Board · What · Why · How</small></div>
+  <div class="tools">
+    <button class="btn" onclick="openModal('note')">+ Note</button>
+    <button class="btn" onclick="openModal('sticky')">+ Sticky</button>
+    <button class="btn" onclick="openModal('photo')">+ Image</button>
+    <button class="btn" id="snapBtn" onclick="toggleSnap()" title="Snap cards to a 24px grid">▦ Snap: on</button>
+    <button class="btn" onclick="resetBoard()">↺ Reset</button>
+    <button class="btn" id="syncBtn" onclick="configureSheetSync()" title="Connect a Google Sheet Web App URL for bi-directional sync">☁️ Sheet</button>
+    <button class="btn primary" onclick="saveToFolder()" title="Saves hog-moodboard.json into your House Of Growth folder (pick it once)">💾 Save</button>
+    <button class="btn" onclick="saveJSON()" title="Download a copy to share with your friend">⬇ Export (.json)</button>
+    <button class="btn" onclick="document.getElementById('loadf').click()">⬆ Load board</button>
+    <input type="file" id="loadf" accept=".json" hidden onchange="loadJSON(this)">
+    <button class="btn drawio" onclick="exportDrawio()">Export to draw.io</button>
+  </div>
+</header>
+<div id="wrap"><div id="board"></div></div>
+<div id="stylebar">
+  <h4>Style <small id="selCount" style="font:600 11px Inter;color:#c8643b"></small><span onclick="selectItem(null)">✕</span></h4>
+  <label>Font <select id="sFont">
+    <option value="">Default</option><option value="Inter">Inter</option><option value="Fraunces">Fraunces (serif)</option>
+    <option value="Caveat">Caveat (handwritten)</option><option value="Georgia">Georgia</option><option value="Playfair Display">Playfair Display</option>
+    <option value="Poppins">Poppins</option><option value="DM Sans">DM Sans</option><option value="Courier New">Courier (mono)</option></select></label>
+  <label>Text size <input type="number" id="sSize" min="8" max="72"></label>
+  <label>Title size <input type="number" id="sTSize" min="8" max="96"></label>
+  <label>Bold text <input type="checkbox" id="sBold"></label>
+  <label>Align <select id="sAlign"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
+  <label>Text colour <input type="color" id="sFc"></label>
+  <label>Background <input type="color" id="sBg"></label>
+  <label>Accent colour <input type="color" id="sCol"></label>
+  <div class="sw" id="sSw"></div>
+  <label title="If on, moving between zones won't change the colour">Lock colour <input type="checkbox" id="sLock"></label>
+  <button class="btn" style="width:100%;margin-top:6px" onclick="clearStyle()">Reset style</button>
+</div>
+<div id="rtb">
+  <select id="rFont" title="Font for selected text"><option value="">Font…</option><option>Inter</option><option>Fraunces</option><option>Caveat</option><option>Georgia</option><option>Playfair Display</option><option>Poppins</option><option>DM Sans</option><option>Courier New</option></select>
+  <select id="rSize" title="Size for selected text"><option value="">Size…</option><option>10</option><option>12</option><option>13</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>32</option><option>40</option><option>48</option><option>64</option></select>
+  <button onclick="rcmd('bold')" title="Bold"><b>B</b></button>
+  <button onclick="rcmd('italic')" title="Italic"><i>I</i></button>
+  <button onclick="rcmd('underline')" title="Underline"><u>U</u></button>
+  <button onclick="rcmd('strikeThrough')" title="Strikethrough"><s>S</s></button>
+  <label title="Text colour">A<input type="color" id="rColor" value="#c8643b"></label>
+  <label title="Highlight">🖍<input type="color" id="rHi" value="#fde68a"></label>
+  <button onclick="rcmd('insertUnorderedList')" title="Bullets">•≡</button>
+  <button onclick="rclear()" title="Clear formatting of selection">⌫ fmt</button>
+  <button onclick="endEdit()" title="Done">✓ Done</button>
+</div>
+<div class="hint">Click to select · Shift/⌘-click or drag on empty space to multi-select · drag to move (colour follows the zone) · double-click text to edit & format words · Delete key removes selection</div>
+
+<div class="modal" id="modal"><div class="box">
+  <h3 id="mTitle">Add</h3>
+  <div id="fText"><label>Title</label><input id="mT"><label>Text</label><textarea id="mB" rows="4"></textarea></div>
+  <div id="fImg"><label>Upload image</label><input type="file" id="mF" accept="image/*"><label>…or image URL</label><input id="mU" placeholder="https://..."><label>Caption</label><input id="mC"></div>
+  <label>Colour</label><select id="mCol"><option value="#c8643b">Terracotta (What)</option><option value="#3f6b4f">Green (Why)</option><option value="#d9a441">Gold (How)</option><option value="#7b4b6a">Plum (Scale)</option></select>
+  <div class="row"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="submitModal()">Add to board</button></div>
+</div></div>
+
+<script>
+const IMG = window.HOG_IMAGES || {};
+const src = k => IMG[k] || ('moodboard-images/' + k);
+
+const ZONES = [
+  {id:'what', x:40,  y:60,  w:1080, h:2180, title:'WHAT — We are building', sub:'A community experience company: Hyderabad pilot → global chapter network', col:'#c8643b'},
+  {id:'why',  x:1160,y:60,  w:1040, h:2180, title:'WHY — It matters', sub:'People crave real connection — and we must prove they will repeatedly pay for it', col:'#3f6b4f'},
+  {id:'how',  x:2240,y:60,  w:1120, h:2180, title:'HOW — We will do it', sub:'Podcast-first validation → 3 paid pilots → scorecard → chapters', col:'#d9a441'},
+  {id:'who',  x:40,  y:2340,w:3320, h:1320, title:'WHO — It is for (and who makes it happen)', sub:'Customer groups in western Hyderabad → which format, price, channel and timing works for each on the ground', col:'#3b6e8f'},
+];
+
+const SEED = [
+  // WHAT
+  {type:'note',x:80,y:130,w:480,h:150,col:'#c8643b',t:'House of Growth',b:'"Come as you are. Leave with a story, a connection, or a new perspective."\nCurated, RSVP-based gatherings for 10–16 strangers, 90–120 min, in Kondapur / Gachibowli.'},
+  {type:'photo',x:600,y:120,w:470,h:330,img:'storytelling-circle.jpg',cap:'Small rooms. Real stories.'},
+  {type:'note',x:80,y:310,w:480,h:200,col:'#c8643b',t:'Three pillars',b:'1. HoG Conversations — weekend podcast / coffee chats\n2. HoG Experiences — paid offline gatherings\n3. HoG Chapters — replicable, locally hosted model'},
+  {type:'photo',x:80,y:540,w:460,h:320,img:'podcast-studio.jpg',cap:'HoG Conversations — the coffee-chat podcast'},
+  {type:'note',x:580,y:490,w:490,h:200,col:'#c8643b',t:'"People come and do what?"',b:'• Conversations\n• Experience sharing\n• Networking (without the pitching)\nPhone-light, story-heavy, physical-activity friendly.'},
+  {type:'photo',x:580,y:720,w:240,h:220,img:'book-exchange.jpg',cap:'The Unfinished Chapter'},
+  {type:'photo',x:840,y:720,w:240,h:220,img:'crossroads-reflection.jpg',cap:'Life at the Crossroads'},
+  {type:'note',x:80,y:890,w:460,h:260,col:'#c8643b',t:'3 pilot formats (first 45 days)',b:'1. The Unfinished Chapter — book exchange + 2-min story\n2. Stories We Never Tell — guided storytelling circle (passing always OK)\n3. Life at the Crossroads — paired listening on a life decision'},
+  {type:'note',x:580,y:970,w:500,h:280,col:'#c8643b',t:'Format bench (later)',b:'The Quiet Hour · Beyond Small Talk · Money Without Shame · The Relationship Reset · Create Your Next Chapter · AI for Everyday Life · Walk, Talk & Grow'},
+  {type:'photo',x:80,y:1180,w:460,h:320,img:'walk-talk.jpg',cap:'Walk, Talk & Grow'},
+  {type:'sticky',x:600,y:1290,w:300,h:170,b:'Model C: studio for podcasts,\npartner cafés for events 🏡☕'},
+  {type:'note',x:80,y:1530,w:1000,h:170,col:'#c8643b',t:'Founding prices',b:'₹900 per person  ·  ₹1,500 per power couple  ·  ₹600 per person for groups of 3+\nCovers tea & snacks, venue and logistics. Defined capacity, minimum paid threshold, cancellation terms.'},
+  // WHY
+  {type:'note',x:1200,y:130,w:460,h:190,col:'#3f6b4f',t:'The human why',b:'City life is busy and lonely. Networking events feel transactional. People want depth: to be heard, to hear others, and to grow — with strangers who become friends.'},
+  {type:'photo',x:1690,y:120,w:470,h:330,img:'crossroads-reflection.jpg',cap:'Being truly heard'},
+  {type:'note',x:1200,y:350,w:460,h:200,col:'#3f6b4f',t:'The business hypothesis',b:'The real test isn\'t whether people enjoy good conversation.\nIt\'s whether they will REPEATEDLY PAY to attend curated experiences with strangers.'},
+  {type:'sticky',x:1720,y:490,w:400,h:150,b:'"Would you pay ₹900 — or spend Sunday differently?"'},
+  {type:'note',x:1200,y:580,w:460,h:200,col:'#3f6b4f',t:'Why podcast first?',b:'Pressure-test every event idea online before spending on a venue. Surface real objections, not polite agreement. Build the audience while validating.'},
+  {type:'photo',x:1700,y:680,w:460,h:320,img:'book-exchange.jpg',cap:'Stories behind the books'},
+  {type:'note',x:1200,y:810,w:460,h:230,col:'#3f6b4f',t:'Why us (two founders)',b:'"We both have different strengths which we must enlist and tag against different tasks."\nHost: concepts, podcast, speakers, facilitation.\nCo-host: RSVPs, venues, vendors, event-day ops, feedback.'},
+  {type:'note',x:1200,y:1070,w:960,h:170,col:'#3f6b4f',t:'Trust & safety = brand',b:'Credential checks for money / well-being speakers · never framed as therapy · explicit photo & recording consent · no aggressive sponsor pitches · never sell attendee data.'},
+  {type:'sticky',x:1200,y:1270,w:420,h:150,b:'"We need social media to talk for us — as soon as possible" 📣'},
+  {type:'note',x:1660,y:1270,w:500,h:200,col:'#3f6b4f',t:'Biggest risk',b:'Venue cost — not content.\nPrefer café revenue-share / minimum-spend deals over hall rentals.'},
+  {type:'photo',x:1200,y:1500,w:460,h:320,img:'cafe-venue.jpg',cap:'Partner cafés in western Hyderabad'},
+  // HOW
+  {type:'note',x:2280,y:130,w:520,h:330,col:'#d9a441',t:'7-stage operating map',b:'1. Podcast discovery — guests, topic, clips\n2. Community validation — polls, interest form, willingness to pay\n3. Event announcement — date, agenda, pre-work, capacity, price\n4. Paid RSVP — payment, consent, reminders\n5. Event execution — check-in, icebreaker, activity, reflection\n6. Post-event growth — survey, newsletter, intros, content\n7. Repeat / improve / expand — referrals, chapter playbook'},
+  {type:'photo',x:2840,y:120,w:480,h:330,img:'tea-snacks-welcome.jpg',cap:'Check-in, chai & name tags'},
+  {type:'note',x:2280,y:490,w:520,h:260,col:'#d9a441',t:'25-min podcast format',b:'0–3 opening question\n3–8 personal story\n8–15 real conversation\n15–20 imagine the gathering\n20–23 the acid test: ₹900 or not?\n23–25 community invitation'},
+  {type:'note',x:2840,y:480,w:480,h:270,col:'#d9a441',t:'45-day roadmap',b:'Days 1–7 Foundation: promise, 3 formats, landing page, 10 guests\nDays 8–14 Record 3 episodes, collect objections\nDays 15–21 Pilot 1\nDays 22–35 Pilots 2 & 3\nDays 36–45 Decision gate: hire, redesign or stay founder-led'},
+  {type:'note',x:2280,y:780,w:520,h:240,col:'#d9a441',t:'Pilot unit economics (16 ppl)',b:'Revenue ₹12,600 (8×900 + 2×1,500 + 4×600)\nCosts ₹8,100 (venue 3,000 · snacks 2,400 · volunteer 1,500 · logistics 1,200)\n= ₹4,500 contribution (~36%)\nEnough to validate — not to scale.'},
+  {type:'note',x:2840,y:780,w:480,h:270,col:'#d9a441',t:'3-event scorecard (before hiring)',b:'✔ 12+ paid per event\n✔ 80%+ show-up\n✔ 4.5 / 5 satisfaction\n✔ 20%+ actual repeat bookings\n✔ Positive contribution\n✔ Zero serious incidents\n✔ Sustainable founder workload'},
+  {type:'note',x:2280,y:1050,w:520,h:230,col:'#d9a441',t:'Event-day logistics',b:'Date, venue, costing, capacity · souvenirs & raffle prizes · volunteers & interns (₹1k–3k/event) · scripts, cue-cards & decks · guest attendance · icebreakers'},
+  {type:'note',x:2840,y:1080,w:480,h:230,col:'#d9a441',t:'Weekly organic cadence',b:'1 podcast episode · 3 reels · 2 UGC videos · 1 carousel · 3–5 stories/polls · 20–30 personal invites.\nPaid ads only for specialist events (AI, tech, finance) after organic proof.'},
+  {type:'note',x:2280,y:1310,w:520,h:200,col:'#d9a441',t:'Tech — don\'t build the app yet',b:'Landing page → RSVP + payments → admin dashboard → community CRM → PWA → chapter platform.\nStart: simple site + payment gateway + form + WhatsApp Business.'},
+  {type:'note',x:2840,y:1340,w:480,h:200,col:'#7b4b6a',t:'Scale: chapters',b:'Trained Hyderabad hosts → Indian city chapters → certified international chapters. Later: memberships, corporate sessions, licensing.'},
+  {type:'photo',x:2280,y:1540,w:520,h:360,img:'global-chapters.jpg',cap:'Hyderabad → the world'},
+  {type:'sticky',x:2850,y:1580,w:420,h:170,b:'Post-event loop: survey → newsletter → referrals for discount points 🔁'},
+];
+
+const USER_LAYOUT=[{"type": "note", "x": 80, "y": 130, "w": 480, "h": 150, "col": "#c8643b", "t": "House of Growth", "b": "\"Come as you are. Leave with a story, a connection, or a new perspective.\"\nCurated, RSVP-based gatherings for 10–16 strangers, 90–120 min, in Kondapur / Gachibowli.", "id": "i0"}, {"type": "photo", "x": 600, "y": 120, "w": 470, "h": 330, "img": "storytelling-circle.jpg", "cap": "Small rooms. Real stories.", "id": "i1"}, {"type": "note", "x": 1696, "y": 600, "w": 480, "h": 200, "col": "#c8643b", "t": "Three pillars", "b": "1. HoG Conversations — weekend podcast / coffee chats\n2. HoG Experiences — paid offline gatherings\n3. HoG Chapters — replicable, locally hosted model", "id": "i2", "z": 66}, {"type": "photo", "x": 80, "y": 540, "w": 460, "h": 320, "img": "podcast-studio.jpg", "cap": "HoG Conversations — the coffee-chat podcast", "id": "i3"}, {"type": "note", "x": 75, "y": 300, "w": 490, "h": 200, "col": "#c8643b", "t": "\"People come and do what?\"", "b": "• Conversations\n• Experience sharing\n• Networking (without the pitching)\nPhone-light, story-heavy, physical-activity friendly.", "id": "i4", "z": 38}, {"type": "photo", "x": 572, "y": 533, "w": 240, "h": 220, "img": "book-exchange.jpg", "cap": "The Unfinished Chapter", "id": "i5", "z": 39}, {"type": "photo", "x": 847, "y": 535, "w": 240, "h": 220, "img": "crossroads-reflection.jpg", "cap": "Life at the Crossroads", "id": "i6", "z": 40}, {"type": "note", "x": 2833, "y": 462, "w": 393, "h": 170, "col": "#c8643b", "t": "3 pilot formats (first 45 days) ", "b": "1. The Unfinished Chapter — book exchange + 2-min story\n2. Stories We Never Tell — guided storytelling circle (passing always OK)\n3. Life at the Crossroads — paired listening on a life decision", "id": "i7", "z": 145}, {"type": "note", "x": 2796, "y": 318, "w": 502, "h": 137, "col": "#c8643b", "t": "Format bench (later)", "b": "The Quiet Hour · Beyond Small Talk · Money Without Shame · The Relationship Reset · Create Your Next Chapter · AI for Everyday Life · Walk, Talk & Grow", "id": "i8", "z": 144}, {"type": "photo", "x": 579, "y": 770, "w": 460, "h": 320, "img": "walk-talk.jpg", "cap": "Walk, Talk & Grow", "id": "i9", "z": 41}, {"type": "note", "x": 2646, "y": 973, "w": 230, "h": 249, "col": "#c8643b", "t": "Founding prices", "b": "₹900 per person  ·  ₹1,500 per power couple  ·  ₹600 per person for groups of 3+\nCovers tea & snacks, venue and logistics. Defined capacity, minimum paid threshold, cancellation terms.", "id": "i11", "z": 193}, {"type": "note", "x": 1200, "y": 130, "w": 460, "h": 190, "col": "#3f6b4f", "t": "The human why", "b": "City life is busy and lonely. Networking events feel transactional. People want depth: to be heard, to hear others, and to grow — with strangers who become friends.", "id": "i12"}, {"type": "photo", "x": 2319, "y": 428, "w": 406, "h": 221, "img": "crossroads-reflection.jpg", "cap": "Being truly heard", "id": "i13", "z": 234}, {"type": "note", "x": 1198, "y": 327, "w": 460, "h": 200, "col": "#3f6b4f", "t": "The business hypothesis", "b": "The real test isn't whether people enjoy good conversation.\nIt's whether they will REPEATEDLY PAY to attend curated experiences with strangers.", "id": "i14", "z": 62}, {"type": "sticky", "x": 1702, "y": 451, "w": 400, "h": 150, "b": "\"Would you pay ₹900 — or spend Sunday differently?\"", "id": "i15", "z": 67}, {"type": "note", "x": 2248, "y": 662, "w": 653, "h": 111, "col": "#3f6b4f", "t": "Why podcast first?", "b": "Pressure-test every event idea online before spending on a venue. Surface real objections, not polite agreement. Build the audience while validating.", "id": "i16", "z": 154}, {"type": "photo", "x": 1176, "y": 781, "w": 460, "h": 320, "img": "book-exchange.jpg", "cap": "Stories behind the books", "id": "i17", "z": 65}, {"type": "note", "x": 1199, "y": 542, "w": 460, "h": 230, "col": "#3f6b4f", "t": "Why us (two founders)", "b": "\"We both have different strengths which we must enlist and tag against different tasks.\"\nHost: concepts, podcast, speakers, facilitation.\nCo-host: RSVPs, venues, vendors, event-day ops, feedback.", "id": "i18", "z": 57}, {"type": "note", "x": 1200, "y": 1070, "w": 960, "h": 170, "col": "#3f6b4f", "t": "Trust & safety = brand", "b": "Credential checks for money / well-being speakers · never framed as therapy · explicit photo & recording consent · no aggressive sponsor pitches · never sell attendee data.", "id": "i19"}, {"type": "sticky", "x": 2565, "y": 1176, "w": 259, "h": 212, "b": "\"We need social media to talk for us — as soon as possible\" 📣", "id": "i20", "z": 204}, {"type": "note", "x": 2890, "y": 977, "w": 192, "h": 249, "col": "#3f6b4f", "t": "Biggest risk", "b": "Venue cost — not content.\nPrefer café revenue-share / minimum-spend deals over hall rentals.", "id": "i21", "z": 195}, {"type": "photo", "x": 1521, "y": 1424, "w": 460, "h": 320, "img": "cafe-venue.jpg", "cap": "Partner cafés in western Hyderabad", "id": "i22", "z": 115}, {"type": "note", "x": 2322, "y": 209, "w": 458, "h": 195, "col": "#d9a441", "t": "7-stage operating map", "b": "1. Podcast discovery — guests, topic, clips\n2. Community validation — polls, interest form, willingness to pay\n3. Event announcement — date, agenda, pre-work, capacity, price\n4. Paid RSVP — payment, consent, reminders\n5. Event execution — check-in, icebreaker, activity, reflection\n6. Post-event growth — survey, newsletter, intros, content\n7. Repeat / improve / expand — referrals, chapter playbook", "id": "i23", "z": 235}, {"type": "photo", "x": 1514, "y": 1206, "w": 480, "h": 330, "img": "tea-snacks-welcome.jpg", "cap": "Check-in, chai & name tags", "id": "i24", "z": 133}, {"type": "note", "x": 2567, "y": 776, "w": 330, "h": 163, "col": "#d9a441", "t": "25-min podcast format", "b": "0–3 opening question\n3–8 personal story\n8–15 real conversation\n15–20 imagine the gathering\n20–23 the acid test: ₹900 or not?\n23–25 community invitation", "id": "i25", "z": 165}, {"type": "note", "x": 2811, "y": 134, "w": 476, "h": 167, "col": "#d9a441", "t": "45-day roadmap", "b": "Days 1–7 Foundation: promise, 3 formats, landing page, 10 guests\nDays 8–14 Record 3 episodes, collect objections\nDays 15–21 Pilot 1\nDays 22–35 Pilots 2 & 3\nDays 36–45 Decision gate: hire, redesign or stay founder-led", "id": "i26", "z": 137}, {"type": "note", "x": 3116, "y": 974, "w": 230, "h": 247, "col": "#d9a441", "t": "Pilot unit economics (16 ppl)", "b": "Revenue ₹12,600 (8×900 + 2×1,500 + 4×600)\nCosts ₹8,100 (venue 3,000 · snacks 2,400 · volunteer 1,500 · logistics 1,200)\n= ₹4,500 contribution (~36%)\nEnough to validate — not to scale.", "id": "i27", "z": 198}, {"type": "note", "x": 2869, "y": 1703, "w": 241, "h": 235, "col": "#d9a441", "t": "3-event scorecard (to measure success of first 3 events)", "b": "✔ 12+ paid per event\n✔ 80%+ show-up\n✔ 4.5 / 5 satisfaction\n✔ 20%+ actual repeat bookings\n✔ Positive contribution\n✔ Zero serious incidents\n✔ Sustainable founder workload", "id": "i28", "z": 215}, {"type": "note", "x": 3095, "y": 1212, "w": 204, "h": 253, "col": "#d9a441", "t": "Event-day logistics", "b": "Date, venue, costing, capacity · souvenirs & raffle prizes · volunteers & interns (₹1k–3k/event) · scripts, cue-cards & decks · guest attendance · icebreakers", "id": "i29", "z": 239}, {"type": "note", "x": 2248, "y": 779, "w": 305, "h": 153, "col": "#d9a441", "t": "Weekly organic cadence", "b": "1 podcast episode · 3 reels · 2 UGC videos · 1 carousel · 3–5 stories/polls · 20–30 personal invites.\nPaid ads only for specialist events (AI, tech, finance) after organic proof.", "id": "i30", "z": 160}, {"type": "note", "x": 2836, "y": 1188, "w": 266, "h": 245, "col": "#d9a441", "t": "Tech — don't build the app yet", "b": "Landing page → RSVP + payments → admin dashboard → community CRM → PWA → chapter platform.\nStart: simple site + payment gateway + form + WhatsApp Business.", "id": "i31", "z": 202}, {"type": "note", "x": 3124, "y": 1702, "w": 216, "h": 237, "col": "#7b4b6a", "t": "Scale: chapters", "b": "Trained Hyderabad hosts → Indian city chapters → certified international chapters. Later: memberships, corporate sessions, licensing.", "id": "i32", "z": 213}, {"type": "photo", "x": 1638, "y": 1385, "w": 520, "h": 360, "img": "global-chapters.jpg", "cap": "Hyderabad → the world", "id": "i33", "z": 116}, {"type": "sticky", "x": 2904, "y": 1592, "w": 420, "h": 170, "b": "Post-event loop: survey → newsletter → referrals for discount points 🔁", "id": "i34", "z": 212}, {"id": "i1795356113032", "type": "note", "x": 2283.5, "y": 128.5, "w": 213, "h": 80, "col": "#d9a441", "t": "Get To market Plan", "b": "", "z": 227}, {"id": "i1795356643872", "type": "note", "x": 2254.5, "y": 984.5, "w": 389, "h": 84, "col": "#d9a441", "t": "Considerations", "b": "", "z": 237}];
+const C='#3b6e8f';
+const WHO_SEED = [
+  {type:'note',x:80,y:2420,w:620,h:200,t:'Primary beachhead: Kondapur / Gachibowli / HITEC City',b:'25–40 yr old urban professionals living or working in the western Hyderabad IT corridor — time-poor, digitally reachable, can afford ₹600–₹1,500 on a weekend experience, and starved of non-transactional connection.'},
+  {type:'photo',x:740,y:2410,w:440,h:300,img:'storytelling-circle.jpg',cap:'Our first 16 people'},
+  {type:'note',x:1220,y:2420,w:520,h:290,t:'1. Young tech professionals (24–32)',b:'Need: friends outside work, growth, a break from screens.\nFormats: Beyond Small Talk, AI for Everyday Life, Walk Talk & Grow.\nPrice: ₹900 solo / ₹600 with 2 colleagues.\nOn the ground: Sat/Sun mornings or Fri evenings; LinkedIn + Instagram reels; office WhatsApp groups; coworking spaces (CoKarma).'},
+  {type:'note',x:1780,y:2420,w:520,h:290,t:'2. Newcomers / relocated to Hyderabad',b:'Need: belonging in a new city, no existing circle.\nFormats: Beyond Small Talk, Walk Talk & Grow, The Unfinished Chapter.\nOn the ground: gated-community & PG groups, apartment WhatsApp, Meetup, "new in Hyd" Reddit / Insta communities. Strong repeat + referral potential.'},
+  {type:'note',x:2340,y:2420,w:520,h:290,t:'3. Power couples',b:'Need: shared experiences, better communication, couple friends.\nFormats: The Relationship Reset, Create Your Next Chapter, pottery/café sessions.\nPrice: ₹1,500 per couple.\nOn the ground: Sunday brunch slots, partner cafés (Claysutra), referrals from married attendees.'},
+  {type:'note',x:2900,y:2420,w:420,h:290,t:'4. Friend groups (3+)',b:'Need: something better than another dinner.\nFormats: book exchange, storytelling, walks.\nPrice: ₹600 pp group rate.\nOn the ground: "bring your 2 friends" referral pushes, group links; cheapest way to fill seats fast.'},
+  {type:'note',x:80,y:2650,w:620,h:260,t:'5. People at a crossroads (28–45)',b:'Career switchers, post-layoff, new parents, returning to work, mid-career rethinking.\nFormats: Life at the Crossroads, Stories We Never Tell, Create Your Next Chapter.\nOn the ground: podcast guests from your own network share stories → their audience converts. Needs careful facilitation & "not therapy" framing.'},
+  {type:'note',x:740,y:2740,w:440,h:250,t:'6. Readers & creatives',b:'Book clubs, writers, artists, journalers.\nFormats: The Unfinished Chapter (pilot 1), Create Your Next Chapter.\nOn the ground: bookstores & café book clubs, Instagram bookstagram, Goodreads groups.'},
+  {type:'note',x:1220,y:2740,w:520,h:250,t:'7. Wellness & mindful seekers',b:'Yoga/run club members, people seeking calm.\nFormats: The Quiet Hour, Walk Talk & Grow.\nOn the ground: early-morning park slots (KBR, Botanical Garden), run/yoga club cross-promotion, qualified instructor required.'},
+  {type:'note',x:1780,y:2740,w:520,h:250,t:'8. Money-curious earners',b:'First-time investors, dual-income couples.\nFormats: Money Without Shame (educational, anonymous pre-work).\nOn the ground: specialist event → paid ads allowed after organic proof; credentialed speaker only, zero product selling.'},
+  {type:'note',x:2340,y:2740,w:520,h:250,t:'9. AI / tech-curious (non-experts too)',b:'Professionals, parents, small-business owners who want practical AI.\nFormat: AI for Everyday Life (bring laptop/phone).\nOn the ground: highest ad-ready topic; can charge premium later; corporate spin-off.'},
+  {type:'note',x:2900,y:2740,w:420,h:250,t:'10. Later: corporates & teams',b:'HR / L&D teams in HITEC City wanting team connection sessions.\nOnly after the 3-event scorecard is met — becomes a B2B revenue line.'},
+  {type:'sticky',x:80,y:2950,w:620,h:150,b:'Not for (yet): hard-sell networkers, people seeking therapy, under-21s, large-party crowds 🚫'},
+  {type:'note',x:740,y:3030,w:1000,h:200,col:'#7b4b6a',t:'Who makes it happen (stakeholders)',b:'• Podcast guests — friends & network with real stories (top-of-funnel)\n• Speakers / facilitators — credentialed for money, well-being, relationships\n• Volunteers & interns — college students, ₹1k–3k/event, scripts + cue-cards\n• Venue partners — cafés, coworking, studios (revenue share / minimum spend)\n• Sponsors — aligned brands, no aggressive pitches\n• Future chapter hosts — repeat attendees who love it'},
+  {type:'note',x:1780,y:3030,w:1080,h:200,t:'How WHO feeds the HOW (on the ground)',b:'Pilot 1 (Unfinished Chapter) → readers + newcomers + friend groups\nPilot 2 (Stories We Never Tell) → young professionals + crossroads\nPilot 3 (Life at the Crossroads) → crossroads + couples\nTrack every RSVP by segment + source → double down on the segment with the highest repeat rate.'},
+  {type:'photo',x:2900,y:3030,w:420,h:290,img:'walk-talk.jpg',cap:'Find them where they already gather'},
+  {type:'sticky',x:80,y:3140,w:620,h:160,b:'Ideal first attendee: 29, moved to Hyd 2 yrs ago, works in Gachibowli, reads, misses deep conversations ☕'},
+  {type:'photo',x:740,y:3270,w:440,h:300,img:'cafe-venue.jpg',cap:'Weekend café slots'},
+  {type:'note',x:1220,y:3270,w:1100,h:200,t:'Segment → channel cheat sheet',b:'Tech pros: LinkedIn, office groups, coworking  ·  Newcomers: apartment/PG WhatsApp, Meetup, Reddit\nCouples: Instagram, referrals  ·  Readers: bookstores, bookstagram  ·  Wellness: run/yoga clubs\nEveryone: podcast clips + 20–30 personal invites every week'},
+].map((s,i)=>({col:C,...s,id:'who'+i,who:true}));
+
+const KEY='hog_moodboard_v1';
+const SHEET_URL_KEY='hog_sheet_api_url';
+// Optional: paste your deployed Apps Script Web App URL here so visitors auto-sync without configuring it:
+const DEFAULT_SHEET_API_URL='https://script.google.com/macros/s/AKfycbxCMyFeq5QY-vw0BnWOWUCmim18sKxkPveaxk4JzdoVP20MdJpZBvIP5Y1Xr-RYyXM/exec';
+let items = JSON.parse(localStorage.getItem(KEY) || 'null') || USER_LAYOUT.map(x=>({...x}));
+if(!items.some(x=>x.who)) items = items.concat(WHO_SEED);
+const board=document.getElementById('board');
+let z=10, pendingType='note', syncTimer=null;
+
+function getSheetUrl(){ return (localStorage.getItem(SHEET_URL_KEY) || DEFAULT_SHEET_API_URL || '').trim(); }
+function setSyncLabel(txt){ const b=document.getElementById('syncBtn'); if(b) b.textContent=txt; }
+
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){console.warn('Storage full – use Save board (.json)')}
+  scheduleSheetPush();
+}
+
+async function pullFromSheet(){
+  const url=getSheetUrl();
+  if(!url){ setSyncLabel('☁️ Sheet'); return; }
+  setSyncLabel('☁️ Syncing…');
+  try{
+    const res=await fetch(url,{method:'GET'});
+    const data=await res.json();
+    if(data && data.ok && Array.isArray(data.items)){
+      if(data.items.length>0){
+        items=data.items;
+        try{localStorage.setItem(KEY,JSON.stringify(items))}catch(_){}
+        render();
+      } else {
+        await pushToSheetNow();
+      }
+      setSyncLabel('☁️ Synced');
+    } else {
+      setSyncLabel('☁️ Error');
+    }
+  }catch(err){
+    console.warn('Sheet pull failed:', err);
+    setSyncLabel('☁️ Offline');
+  }
+}
+
+function scheduleSheetPush(){
+  const url=getSheetUrl();
+  if(!url) return;
+  setSyncLabel('☁️ Saving…');
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(pushToSheetNow, 800);
+}
+
+async function pushToSheetNow(){
+  const url=getSheetUrl();
+  if(!url) return;
+  try{
+    const res=await fetch(url,{
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({items})
+    });
+    const data=await res.json();
+    setSyncLabel(data && data.ok ? '☁️ Synced' : '☁️ Error');
+  }catch(err){
+    console.warn('Sheet push failed:', err);
+    setSyncLabel('☁️ Offline');
+  }
+}
+
+function configureSheetSync(){
+  const cur=getSheetUrl();
+  const next=prompt('Paste your Google Apps Script Web App URL (leave blank to disconnect):', cur);
+  if(next===null) return;
+  const trimmed=next.trim();
+  if(trimmed){
+    localStorage.setItem(SHEET_URL_KEY, trimmed);
+    pullFromSheet();
+  } else {
+    localStorage.removeItem(SHEET_URL_KEY);
+    setSyncLabel('☁️ Sheet');
+  }
+}
+if(getSheetUrl()) setTimeout(pullFromSheet, 50);
+
+function render(){
+  board.innerHTML='';
+  ZONES.forEach(zn=>{
+    const d=document.createElement('div');d.className='zone';
+    Object.assign(d.style,{left:zn.x+'px',top:zn.y+'px',width:zn.w+'px',height:zn.h+'px',borderColor:zn.col});
+    d.innerHTML=`<h2 style="color:${zn.col}">${zn.title}</h2><p>${zn.sub}</p>`;board.appendChild(d);
+  });
+  items.forEach(it=>board.appendChild(makeEl(it)));
+}
+
+const G=24; let snap=localStorage.getItem('hog_snap')!=='0';
+const sn=v=>snap?Math.round(v/G)*G:Math.round(v);
+function clean(h){return String(h||'').replace(/<\s*(script|style|iframe)[^>]*>[\s\S]*?<\/\s*\1>/gi,'').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi,'');}
+function fhtml(it,k){return it.rich?clean(it[k]):esc(it[k]||'').replace(/\n/g,'<br>');}
+function makeEl(it){
+  const el=document.createElement('div');
+  el.className='item '+it.type; el.dataset.id=it.id;
+  Object.assign(el.style,{left:it.x+'px',top:it.y+'px',width:it.w+'px',height:it.h+'px',zIndex:it.z||1});
+  if(it.type==='note') el.style.borderTopColor=it.col||'#c8643b';
+  if(it.type==='sticky') el.style.borderLeftColor=it.col||'#e5b84a';
+  if(it.bg) el.style.background=it.bg;
+  if(sel.has(it.id)) el.classList.add('selected');
+  if(it.type==='photo'){
+    const s=it.data||(it.url)||src(it.img);
+    el.innerHTML=`<img src="${s}" onerror="this.outerHTML='<div class=missing>Image not found yet:<br>${it.img||''}</div>'"><div class="cap" data-f="cap">${fhtml(it,'cap')}</div>`;
+  } else {
+    el.innerHTML=`<div class="t" data-f="t">${fhtml(it,'t')}</div><div class="b" data-f="b">${fhtml(it,'b')}</div>`;
+  }
+  el.insertAdjacentHTML('beforeend','<div class="ctrl"><span title="Bring to front" data-a="front">▲</span><span title="Duplicate" data-a="dup">⧉</span><span title="Delete" data-a="del">✕</span></div><div class="rs"></div>');
+  applyText(el,it);
+  el.querySelector('.ctrl').addEventListener('mousedown',e=>{e.stopPropagation();const a=e.target.dataset.a;
+    if(a==='del'){items=items.filter(x=>x.id!==it.id);sel.delete(it.id);el.remove();save();updateBar();}
+    if(a==='dup'){const c={...it,id:'i'+Date.now(),x:it.x+G,y:it.y+G,z:++z};items.push(c);board.appendChild(makeEl(c));save();}
+    if(a==='front'){it.z=++z;el.style.zIndex=it.z;save();}});
+  el.querySelectorAll('[data-f]').forEach(f=>{
+    f.addEventListener('dblclick',e=>{e.stopPropagation();startEdit(f,it);});
+    f.addEventListener('mousedown',e=>{if(f.isContentEditable)e.stopPropagation();});
+  });
+  // select + drag (moves every selected item together)
+  el.addEventListener('mousedown',e=>{
+    if(e.target.classList.contains('rs'))return;
+    e.preventDefault();
+    const multi=e.shiftKey||e.metaKey||e.ctrlKey;
+    if(multi){ if(sel.has(it.id)){sel.delete(it.id);paintSel();return;} sel.add(it.id); }
+    else if(!sel.has(it.id)){ sel=new Set([it.id]); }
+    primary=it.id;paintSel();
+    const group=items.filter(x=>sel.has(x.id)).map(x=>({x,ox:x.x,oy:x.y,el:board.querySelector(`[data-id="${x.id}"]`)}));
+    group.forEach(g=>{g.x.z=++z;g.el.style.zIndex=g.x.z;g.el.classList.add('dragging');});
+    const sx=e.clientX,sy=e.clientY;let moved=false;
+    const mv=m=>{moved=true;const dx=m.clientX-sx,dy=m.clientY-sy;
+      group.forEach(g=>{g.x.x=Math.max(0,sn(g.ox+dx));g.x.y=Math.max(0,sn(g.oy+dy));g.el.style.left=g.x.x+'px';g.el.style.top=g.x.y+'px';});};
+    const up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);
+      group.forEach(g=>g.el.classList.remove('dragging'));
+      if(moved) group.forEach(g=>recolorByZone(g.x));save();};
+    document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
+  });
+  // resize
+  el.querySelector('.rs').addEventListener('mousedown',e=>{
+    e.stopPropagation();e.preventDefault();const sx=e.clientX,sy=e.clientY,ow=it.w,oh=it.h;
+    const mv=m=>{it.w=Math.max(120,sn(ow+m.clientX-sx));it.h=Math.max(72,sn(oh+m.clientY-sy));el.style.width=it.w+'px';el.style.height=it.h+'px';};
+    const up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);save();};
+    document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
+  });
+  return el;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+// ---------- rich text editing (per-word fonts / sizes / colours) ----------
+const rtb=document.getElementById('rtb');let editing=null,savedRange=null;
+function startEdit(f,it){
+  if(editing) endEdit();
+  editing={f,it};f.contentEditable=true;f.focus();
+  const r=f.getBoundingClientRect();rtb.style.display='flex';
+  rtb.style.left=Math.max(8,Math.min(window.innerWidth-rtb.offsetWidth-8,r.left))+'px';
+  rtb.style.top=Math.max(66,r.top-rtb.offsetHeight-8)+'px';
+}
+function endEdit(){
+  if(!editing)return;const {f,it}=editing;f.contentEditable=false;
+  it[f.dataset.f]=clean(f.innerHTML);it.rich=true;
+  // convert other plain fields of this item to html too, so they stay consistent
+  ['t','b','cap'].forEach(k=>{if(k!==f.dataset.f&&it[k]!=null&&!/<[a-z]/i.test(it[k]))it[k]=esc(it[k]).replace(/\n/g,'<br>');});
+  editing=null;savedRange=null;rtb.style.display='none';save();
+}
+document.addEventListener('selectionchange',()=>{const s=getSelection();if(editing&&s.rangeCount&&editing.f.contains(s.anchorNode))savedRange=s.getRangeAt(0).cloneRange();});
+document.addEventListener('mousedown',e=>{if(editing&&!editing.f.contains(e.target)&&!rtb.contains(e.target))endEdit();},true);
+function restore(){if(!savedRange)return false;const s=getSelection();s.removeAllRanges();s.addRange(savedRange);return !savedRange.collapsed;}
+function wrapStyle(st){
+  if(!restore()){toast('Select some text first');return;}
+  const r=savedRange,span=document.createElement('span');Object.assign(span.style,st);
+  const frag=r.extractContents();
+  frag.querySelectorAll('span').forEach(s=>Object.keys(st).forEach(k=>s.style[k]=''));
+  span.appendChild(frag);r.insertNode(span);
+  const s=getSelection(),nr=document.createRange();nr.selectNodeContents(span);s.removeAllRanges();s.addRange(nr);savedRange=nr.cloneRange();
+}
+function rcmd(c,v){restore();document.execCommand(c,false,v);editing&&editing.f.focus();}
+function rclear(){if(!restore())return;const t=savedRange.toString();savedRange.deleteContents();savedRange.insertNode(document.createTextNode(t));}
+rtb.addEventListener('mousedown',e=>{if(e.target.tagName==='BUTTON')e.preventDefault();});
+rFont.onchange=e=>{wrapStyle({fontFamily:e.target.value?`'${e.target.value}',sans-serif`:''});e.target.value='';};
+rSize.onchange=e=>{wrapStyle({fontSize:e.target.value+'px'});e.target.value='';};
+rColor.oninput=e=>wrapStyle({color:e.target.value});
+rHi.oninput=e=>wrapStyle({backgroundColor:e.target.value});
+
+// ---------- selection & styling ----------
+let sel=new Set(),primary=null;
+const selId=null; // legacy
+function applyText(el,it){
+  const t=el.querySelector('.t'),b=el.querySelector('.b'),cap=el.querySelector('.cap');
+  [t,b,cap].forEach(n=>{if(!n)return;n.style.fontFamily=it.font?`'${it.font}',sans-serif`:'';n.style.color=it.fc||'';n.style.textAlign=it.align||'';});
+  if(b){b.style.fontSize=it.fs?it.fs+'px':'';b.style.fontWeight=it.bold?'700':'';}
+  if(cap){cap.style.fontSize=it.fs?it.fs+'px':'';cap.style.fontWeight=it.bold?'700':'';}
+  if(t) t.style.fontSize=it.tfs?it.tfs+'px':'';
+}
+function zoneAt(it){const cx=it.x+it.w/2,cy=it.y+it.h/2;return ZONES.find(z=>cx>=z.x&&cx<=z.x+z.w&&cy>=z.y-40&&cy<=z.y+z.h);}
+function recolorByZone(it){
+  if(it.lock||it.type==='photo')return;const zn=zoneAt(it);if(!zn||it.col===zn.col)return;
+  it.col=zn.col;refresh(it);
+}
+function refresh(it){const old=board.querySelector(`[data-id="${it.id}"]`);if(old)old.replaceWith(makeEl(it));}
+const SW=['#c8643b','#3f6b4f','#d9a441','#3b6e8f','#7b4b6a','#2b2420','#fde68a','#fffdf8'];
+document.getElementById('sSw').innerHTML=SW.map(c=>`<i style="background:${c}" title="Accent ${c}" data-c="${c}"></i>`).join('');
+document.getElementById('sSw').onclick=e=>{const c=e.target.dataset.c;if(c)setProp('col',c);};
+function selected(){return items.filter(x=>sel.has(x.id));}
+function cur(){return items.find(x=>x.id===primary)||selected()[0];}
+function paintSel(){board.querySelectorAll('.item').forEach(n=>n.classList.toggle('selected',sel.has(n.dataset.id)));updateBar();}
+function selectItem(id){sel=id?new Set([id]):new Set();primary=id;paintSel();}
+function updateBar(){const bar=document.getElementById('stylebar');if(!sel.size){bar.style.display='none';return;}
+  bar.style.display='block';document.getElementById('selCount').textContent=sel.size>1?`${sel.size} selected`:'';fillBar(cur());}
+function fillBar(it){ if(!it)return;
+  const def={note:'#fffdf8',sticky:'#fde68a',photo:'#ffffff'}[it.type];
+  sFont.value=it.font||'';sSize.value=it.fs||(it.type==='sticky'?24:13);sTSize.value=it.tfs||17;sBold.checked=!!it.bold;
+  sAlign.value=it.align||(it.type==='photo'?'center':'left');sFc.value=it.fc||'#2b2420';sBg.value=it.bg||def;sCol.value=it.col||'#c8643b';sLock.checked=!!it.lock;
+}
+function setProp(k,v){selected().forEach(it=>{it[k]=v;if(k==='col')it.lock=true;refresh(it);});save();}
+[['sFont','font'],['sSize','fs',Number],['sTSize','tfs',Number],['sAlign','align'],['sFc','fc'],['sBg','bg'],['sCol','col']].forEach(([id,k,f])=>
+  document.getElementById(id).addEventListener('input',e=>setProp(k,f?f(e.target.value):e.target.value)));
+sBold.onchange=e=>setProp('bold',e.target.checked);
+sLock.onchange=e=>{selected().forEach(it=>it.lock=e.target.checked);save();};
+function clearStyle(){selected().forEach(it=>{['font','fs','tfs','bold','align','fc','bg','lock'].forEach(k=>delete it[k]);const zn=zoneAt(it);if(zn&&it.type!=='photo')it.col=zn.col;refresh(it);});save();}
+function deleteSelected(){if(!sel.size)return;items=items.filter(x=>!sel.has(x.id));sel.clear();render();save();updateBar();}
+function toggleSnap(){snap=!snap;localStorage.setItem('hog_snap',snap?'1':'0');document.getElementById('snapBtn').textContent=(snap?'▦ Snap: on':'▢ Snap: off');
+  if(snap){items.forEach(it=>{it.x=sn(it.x);it.y=sn(it.y);});render();save();}}
+
+// marquee (drag on empty space) to multi-select
+const wrapEl=document.getElementById('wrap');
+wrapEl.addEventListener('mousedown',e=>{
+  if(!(e.target.id==='board'||e.target.id==='wrap'||e.target.classList.contains('zone')))return;
+  const add=e.shiftKey||e.metaKey||e.ctrlKey; if(!add){sel.clear();paintSel();}
+  const br=board.getBoundingClientRect(),x0=e.clientX-br.left,y0=e.clientY-br.top,base=new Set(sel);
+  const m=document.createElement('div');m.className='marquee';board.appendChild(m);
+  const mv=ev=>{const x1=ev.clientX-br.left,y1=ev.clientY-br.top,L=Math.min(x0,x1),T=Math.min(y0,y1),W=Math.abs(x1-x0),H=Math.abs(y1-y0);
+    Object.assign(m.style,{left:L+'px',top:T+'px',width:W+'px',height:H+'px'});
+    sel=new Set(base);items.forEach(it=>{if(it.x<L+W&&it.x+it.w>L&&it.y<T+H&&it.y+it.h>T)sel.add(it.id);});paintSel();};
+  const up=()=>{m.remove();document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);};
+  document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
+});
+document.addEventListener('keydown',e=>{
+  if(editing||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();if(sel.size&&confirm(`Delete ${sel.size} item(s)?`))deleteSelected();}
+  if(e.key==='Escape')selectItem(null);
+  if((e.metaKey||e.ctrlKey)&&e.key==='a'){e.preventDefault();sel=new Set(items.map(x=>x.id));paintSel();}
+  const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(d&&sel.size){e.preventDefault();const s=e.shiftKey||snap?G:1;selected().forEach(it=>{it.x=Math.max(0,it.x+d[0]*s);it.y=Math.max(0,it.y+d[1]*s);refresh(it);});save();}
+});
+
+// centre of current viewport (for new items)
+function viewPos(){const w=document.getElementById('wrap');return {x:w.scrollLeft+w.clientWidth/2-150,y:w.scrollTop+w.clientHeight/2-100};}
+
+// Modal
+function openModal(t){pendingType=t;document.getElementById('mTitle').textContent='Add '+({note:'note',sticky:'sticky note',photo:'image'})[t];
+  document.getElementById('fText').style.display=t==='photo'?'none':'block';document.getElementById('fImg').style.display=t==='photo'?'block':'none';
+  document.getElementById('modal').style.display='flex';}
+function closeModal(){document.getElementById('modal').style.display='none';['mT','mB','mU','mC','mF'].forEach(i=>document.getElementById(i).value='');}
+function submitModal(){
+  const p=viewPos(),col=document.getElementById('mCol').value;
+  if(pendingType==='photo'){
+    const f=document.getElementById('mF').files[0],u=document.getElementById('mU').value.trim(),cap=document.getElementById('mC').value;
+    const add=data=>{const it={id:'i'+Date.now(),type:'photo',x:p.x,y:p.y,w:340,h:260,cap,z:++z,...data};items.push(it);board.appendChild(makeEl(it));save();closeModal();};
+    if(f){const r=new FileReader();r.onload=()=>add({data:r.result});r.readAsDataURL(f);} else if(u) add({url:u}); else alert('Choose a file or paste a URL');
+  } else {
+    const it={id:'i'+Date.now(),type:pendingType,x:p.x,y:p.y,w:pendingType==='sticky'?280:380,h:pendingType==='sticky'?160:180,col,t:document.getElementById('mT').value,b:document.getElementById('mB').value,z:++z};
+    items.push(it);board.appendChild(makeEl(it));save();closeModal();
+  }
+}
+// drop image files directly on the board
+board.addEventListener('dragover',e=>e.preventDefault());
+board.addEventListener('drop',e=>{e.preventDefault();const r=board.getBoundingClientRect();
+  [...e.dataTransfer.files].filter(f=>f.type.startsWith('image/')).forEach((f,i)=>{const fr=new FileReader();fr.onload=()=>{
+    const it={id:'i'+Date.now()+i,type:'photo',x:e.clientX-r.left+i*30,y:e.clientY-r.top+i*30,w:320,h:240,cap:f.name.replace(/\.\w+$/,''),data:fr.result,z:++z};
+    items.push(it);board.appendChild(makeEl(it));save();};fr.readAsDataURL(f);});});
+
+function resetBoard(){if(confirm('Reset to the original House of Growth board? Your edits will be lost.')){items=USER_LAYOUT.map(x=>({...x})).concat(WHO_SEED);save();render();}}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();}
+function saveJSON(){download('hog-moodboard-export-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(items,null,1),'application/json');}
+
+// ---------- Save to folder (File System Access API, remembers the file) ----------
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('hog-mb',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>res(r.result);r.onerror=rej;});
+async function getHandle(){const db=await idb();return new Promise(r=>{const q=db.transaction('h').objectStore('h').get('file');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null);});}
+async function putHandle(h){const db=await idb();db.transaction('h','readwrite').objectStore('h').put(h,'file');}
+async function saveToFolder(){
+  if(!window.showSaveFilePicker){alert('Direct saving needs Chrome, Edge or Arc. Downloading a copy instead.');return saveJSON();}
+  try{
+    let h=await getHandle();
+    if(h && (await h.requestPermission({mode:'readwrite'}))!=='granted') h=null;
+    if(!h){h=await showSaveFilePicker({suggestedName:'hog-moodboard.json',types:[{description:'Mood board',accept:{'application/json':['.json']}}]});await putHandle(h);}
+    const w=await h.createWritable();await w.write(JSON.stringify(items,null,1));await w.close();
+    toast('Saved ✔ '+h.name);
+  }catch(e){if(e.name!=='AbortError'){console.error(e);alert('Save failed: '+e.message);}}
+}
+function toast(m){const t=document.createElement('div');t.textContent=m;Object.assign(t.style,{position:'fixed',top:'74px',left:'50%',transform:'translateX(-50%)',background:'#3f6b4f',color:'#fff',padding:'8px 16px',borderRadius:'99px',zIndex:200,font:'600 13px Inter'});document.body.appendChild(t);setTimeout(()=>t.remove(),1800);}
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='s'){e.preventDefault();saveToFolder();}});
+function loadJSON(inp){const r=new FileReader();r.onload=()=>{items=JSON.parse(r.result);save();render();};r.readAsText(inp.files[0]);}
+
+// ---------- draw.io export ----------
+function xa(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'&#xa;');}
+function htmlVal(t,b){return xa(`<b style="font-size:15px">${esc(t)}</b><br>${esc(b).replace(/\n/g,'<br>')}`);}
+function imgStyle(it){
+  let s=it.data||IMG[it.img]||it.url||'';
+  if(s.startsWith('data:')) s=s.replace(';base64',''); // draw.io style format: data:image/png,BASE64
+  return s;
+}
+function exportDrawio(){
+  let id=2,cells='';
+  ZONES.forEach(zn=>{cells+=`<mxCell id="${id++}" value="${xa('<b style="font-size:26px">'+zn.title+'</b><br><i>'+zn.sub+'</i>')}" style="rounded=1;arcSize=3;html=1;whiteSpace=wrap;dashed=1;strokeWidth=2;strokeColor=${zn.col};fillColor=none;verticalAlign=top;align=left;spacingLeft=20;spacingTop=10;fontColor=${zn.col};" vertex="1" parent="1"><mxGeometry x="${zn.x}" y="${zn.y-40}" width="${zn.w}" height="${zn.h+40}" as="geometry"/></mxCell>`;});
+  [...items].sort((a,b)=>(a.z||0)-(b.z||0)).forEach(it=>{
+    const fx=`${it.font?'fontFamily='+it.font+';':''}${it.fc?'fontColor='+it.fc+';':''}${it.align?'align='+it.align+';':''}`;
+    if(it.type==='photo'){
+      const s=imgStyle(it);
+      cells+=`<mxCell id="${id++}" value="${xa(fhtml(it,'cap'))}" style="shape=image;html=1;imageAspect=0;aspect=fixed;verticalLabelPosition=bottom;verticalAlign=top;fontStyle=2;fontSize=${it.fs||14};${fx}image=${s};" vertex="1" parent="1"><mxGeometry x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h-30}" as="geometry"/></mxCell>`;
+    } else if(it.type==='sticky'){
+      cells+=`<mxCell id="${id++}" value="${xa(fhtml(it,'b'))}" style="shape=note;size=16;html=1;whiteSpace=wrap;fillColor=${it.bg||'#fde68a'};strokeColor=${it.col||'#e5b84a'};strokeWidth=2;fontSize=${it.fs||18};fontStyle=${it.bold?3:2};rotation=-1.5;${fx}" vertex="1" parent="1"><mxGeometry x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" as="geometry"/></mxCell>`;
+    } else {
+      const v=xa(`<b style="font-size:${it.tfs||15}px">${fhtml(it,'t')}</b><br>${it.bold?'<b>':''}${fhtml(it,'b')}${it.bold?'</b>':''}`);
+      cells+=`<mxCell id="${id++}" value="${v}" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=12;fillColor=${it.bg||'#fffdf8'};strokeColor=${it.col||'#c8643b'};strokeWidth=3;shadow=1;fontSize=${it.fs||13};${fx}" vertex="1" parent="1"><mxGeometry x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" as="geometry"/></mxCell>`;
+    }
+  });
+  const xml=`<mxfile host="app.diagrams.net"><diagram id="hog-moodboard" name="HoG Mood Board"><mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" connect="1" arrows="1" page="0" background="#F7F1E8"><root><mxCell id="0"/><mxCell id="1" parent="0"/>${cells}</root></mxGraphModel></diagram></mxfile>`;
+  download('House of Growth - Mood Board.drawio',xml,'application/xml');
+}
+document.getElementById('snapBtn').textContent=snap?'▦ Snap: on':'▢ Snap: off';
+render();
+</script>
+</body>
+</html>

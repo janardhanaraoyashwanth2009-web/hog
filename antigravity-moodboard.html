@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigravity Architecture & Vision - Interactive Mood Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --canvas-bg: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.85);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-purple: #a855f7;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #f43f5e;
+      --primary: #6366f1;
+      --grid-dot: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Navigation Toolbar */
+    header {
+      height: 60px;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 0 16px rgba(99, 102, 241, 0.4);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title span {
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease-in-out;
+      font-family: inherit;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.5);
+    }
+
+    .btn-drawio {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: white;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    }
+
+    .btn-drawio:hover {
+      filter: brightness(1.1);
+      box-shadow: 0 4px 16px rgba(249, 115, 22, 0.5);
+    }
+
+    /* Mood Board Canvas */
+    #canvas-container {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--canvas-bg);
+      background-image: radial-gradient(var(--grid-dot) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      cursor: grab;
+    }
+
+    #canvas-container:active {
+      cursor: grabbing;
+    }
+
+    #board {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5000px;
+      height: 4000px;
+      transform-origin: 0 0;
+    }
+
+    /* Mood Board Cards */
+    .card {
+      position: absolute;
+      min-width: 260px;
+      max-width: 380px;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: move;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+      transition: box-shadow 0.2s, border-color 0.2s;
+      user-select: none;
+    }
+
+    .card:hover {
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .card.dragging {
+      opacity: 0.9;
+      transform: scale(1.02);
+      z-index: 9999 !important;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .tag-core { background: rgba(56, 189, 248, 0.15); color: var(--accent-cyan); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .tag-swarm { background: rgba(168, 85, 247, 0.15); color: var(--accent-purple); border: 1px solid rgba(168, 85, 247, 0.3); }
+    .tag-browser { background: rgba(244, 63, 94, 0.15); color: var(--accent-rose); border: 1px solid rgba(244, 63, 94, 0.3); }
+    .tag-skills { background: rgba(52, 211, 153, 0.15); color: var(--accent-emerald); border: 1px solid rgba(52, 211, 153, 0.3); }
+    .tag-artifacts { background: rgba(251, 191, 36, 0.15); color: var(--accent-amber); border: 1px solid rgba(251, 191, 36, 0.3); }
+    .tag-custom { background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.3); }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-delete-btn {
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 0 4px;
+      border-radius: 4px;
+      transition: 0.15s;
+    }
+
+    .card-delete-btn:hover {
+      color: var(--accent-rose);
+      background: rgba(244, 63, 94, 0.1);
+    }
+
+    .card-content {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
+    .card-content p {
+      margin-bottom: 6px;
+    }
+
+    .card-bullets {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .card-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      color: #94a3b8;
+    }
+
+    .card-bullets li::before {
+      content: "•";
+      color: var(--accent-cyan);
+      font-weight: bold;
+    }
+
+    .code-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #e2e8f0;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    /* Modal for Adding Custom Card */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-box {
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      width: 440px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--primary);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    /* Mini Help Overlay */
+    .hint-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--text-muted);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      pointer-events: none;
+      z-index: 90;
+    }
+    
+    .hint-bar kbd {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: inherit;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="brand">
+      <div class="logo-badge">⚡</div>
+      <div class="brand-title">
+        Antigravity
+        <span>/ Interactive Architecture Mood Board</span>
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      <button class="btn btn-secondary" id="btn-add-card">
+        <span>+ Add Card</span>
+      </button>
+      <button class="btn btn-secondary" id="btn-reset">
+        <span>↺ Rearrange</span>
+      </button>
+      <button class="btn btn-primary" id="btn-copy-json">
+        <span>📋 Copy State</span>
+      </button>
+      <button class="btn btn-drawio" id="btn-export-drawio" title="Download as .drawio file to open directly in diagrams.net">
+        <span>Export to draw.io (.drawio)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Interactive Canvas Container -->
+  <div id="canvas-container">
+    <div id="board">
+      <!-- Cards rendered here via JS -->
+    </div>
+  </div>
+
+  <div class="hint-bar">
+    <span>💡 <b>Drag & drop</b> any card anywhere</span>
+    <span>•</span>
+    <span>Click <b>Export to draw.io</b> to open this board directly in diagrams.net</span>
+  </div>
+
+  <!-- Add Card Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-box">
+      <h3 class="modal-title">Add Mood Board Element</h3>
+      <div class="form-group">
+        <label>Category Tag</label>
+        <select id="modal-tag">
+          <option value="tag-core">Core Identity & Engine</option>
+          <option value="tag-swarm">Autonomous Swarm</option>
+          <option value="tag-browser">Live Browser Subagent</option>
+          <option value="tag-skills">Modular Skills & Plugins</option>
+          <option value="tag-artifacts">Interactive Artifacts</option>
+          <option value="tag-custom">Custom Thought / Note</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" id="modal-title" placeholder="e.g., Memory Persistence Architecture">
+      </div>
+      <div class="form-group">
+        <label>Summary / Concept</label>
+        <textarea id="modal-desc" rows="3" placeholder="What does this concept represent in Antigravity?"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Bullet Points (One per line)</label>
+        <textarea id="modal-bullets" rows="3" placeholder="Key feature 1&#10;Key feature 2"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+        <button class="btn btn-primary" id="modal-submit">Create Card</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initial Seed Data representing what Antigravity is
+    const initialCards = [
+      {
+        id: "core-identity",
+        x: 60,
+        y: 80,
+        tag: "tag-core",
+        tagLabel: "Core Engine",
+        title: "DeepMind Agentic Assistant",
+        content: "Antigravity is designed for high-agency collaborative workflows, executing multi-step reasoning, self-reflection, and direct system automation.",
+        bullets: [
+          "Native multimodal reasoning across code, web & files",
+          "Automated tool orchestration without polling loops",
+          "Workspace contextual awareness & proactive guidance"
+        ],
+        code: "Engine: Gemini 3.8 Flash / Pro"
+      },
+      {
+        id: "swarm-system",
+        x: 440,
+        y: 80,
+        tag: "tag-swarm",
+        tagLabel: "Swarm & Multi-Agent",
+        title: "Autonomous Agent Swarms",
+        content: "Spawns parallel collaborative agents communicating over a shared message board to tackle complex, large-scale tasks simultaneously.",
+        bullets: [
+          "Roster management (add, model, kill, fork)",
+          "Isolated workspace branches & shared repositories",
+          "Swarm monitoring & deadlock-breaker agents"
+        ],
+        code: "Tool: swarm(action: 'add' | 'status')"
+      },
+      {
+        id: "browser-subagent",
+        x: 820,
+        y: 80,
+        tag: "tag-browser",
+        tagLabel: "Subagent Pane",
+        title: "Live Browser Subagent",
+        content: "Directly operates a sandboxed webview browser to navigate, inspect visual UI, interact with apps, and read complex web apps.",
+        bullets: [
+          "Interacts with client-rendered JS apps & diagrams",
+          "Host-verified origin & screenshot safety checks",
+          "Upload & reference staging via brain artifact directory"
+        ],
+        code: "Role: 'Browser Subagent' (Flash/Pro)"
+      },
+      {
+        id: "modular-skills",
+        x: 60,
+        y: 450,
+        tag: "tag-skills",
+        tagLabel: "Extensibility",
+        title: "Skills & Agent Marketplace",
+        content: "Extensible system providing declarative SKILL.md routines, MCP servers, and full plugins for specialized toolchains.",
+        bullets: [
+          "Marketplace ecosystem for partners & official plugins",
+          "Dynamic loading: MCP, CLI sidecars, hooks & rules",
+          "Migration tools for Claude Code, Cursor & Codex configs"
+        ],
+        code: "SKILL.md + MCP Server Bundles"
+      },
+      {
+        id: "artifacts-gui",
+        x: 440,
+        y: 450,
+        tag: "tag-artifacts",
+        tagLabel: "Living Knowledge",
+        title: "Interactive Artifacts & Brain",
+        content: "Generates living, structured markdown artifacts, KaTeX math formulas, interactive carousels, and Generative UI widgets.",
+        bullets: [
+          "Persisted under ~/.gemini/antigravity/brain/<conv-id>",
+          "Mermaid state/flow diagrams rendered seamlessly",
+          "Full transcript logging with JSONL session recall"
+        ],
+        code: "render: KaTeX + Mermaid + GenUI"
+      },
+      {
+        id: "hog-connection",
+        x: 820,
+        y: 450,
+        tag: "tag-custom",
+        tagLabel: "HoG Project Synergy",
+        title: "House Of Growth Blueprint",
+        content: "Applied directly to build, validate, and execute HoG's community experience model & Hyderabad pilot events.",
+        bullets: [
+          "Podcast-first validation engine (25-min format)",
+          "draw.io operating maps & stage-gate planning",
+          "Automated scripts, cue-cards & revenue unit economics"
+        ],
+        code: "Model C: Studio Podcast + Cafes"
+      }
+    ];
+
+    // Canvas & State Management
+    let cards = JSON.parse(localStorage.getItem('antigravity_board_cards')) || initialCards;
+    const board = document.getElementById('board');
+    let highestZ = 100;
+
+    function renderBoard() {
+      board.innerHTML = '';
+      cards.forEach((card, index) => {
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.id = 'card-' + card.id;
+        el.style.left = card.x + 'px';
+        el.style.top = card.y + 'px';
+        el.style.zIndex = index + 1;
+
+        el.innerHTML = `
+          <div class="card-header">
+            <span class="card-tag ${card.tag}">${card.tagLabel}</span>
+            <span class="card-delete-btn" title="Delete Card" onclick="deleteCard('${card.id}', event)">✕</span>
+          </div>
+          <div class="card-title">${card.title}</div>
+          <div class="card-content">
+            <p>${card.content}</p>
+          </div>
+          ${card.bullets && card.bullets.length ? `
+            <ul class="card-bullets">
+              ${card.bullets.map(b => `<li>${b}</li>`).join('')}
+            </ul>
+          ` : ''}
+          ${card.code ? `<div class="code-pill">${card.code}</div>` : ''}
+        `;
+
+        setupDraggable(el, card);
+        board.appendChild(el);
+      });
+    }
+
+    // Drag and Drop Logic
+    function setupDraggable(el, cardData) {
+      let isDragging = false;
+      let startX, startY;
+      let initialLeft, initialTop;
+
+      el.addEventListener('mousedown', (e) => {
+        if (e.target.classList.contains('card-delete-btn')) return;
+        
+        isDragging = true;
+        highestZ++;
+        el.style.zIndex = highestZ;
+        el.classList.add('dragging');
+
+        startX = e.clientX;
+        startY = e.clientY;
+        initialLeft = parseInt(el.style.left, 10);
+        initialTop = parseInt(el.style.top, 10);
+
+        function onMouseMove(moveEvent) {
+          if (!isDragging) return;
+          const dx = moveEvent.clientX - startX;
+          const dy = moveEvent.clientY - startY;
+
+          const newX = Math.max(10, initialLeft + dx);
+          const newY = Math.max(10, initialTop + dy);
+
+          el.style.left = newX + 'px';
+          el.style.top = newY + 'px';
+          cardData.x = newX;
+          cardData.y = newY;
+        }
+
+        function onMouseUp() {
+          if (!isDragging) return;
+          isDragging = false;
+          el.classList.remove('dragging');
+          saveState();
+          document.removeEventListener('mousemove', onMouseMove);
+          document.removeEventListener('mouseup', onMouseUp);
+        }
+
+        document.addEventListener('mousemove', onMouseMove);
+        document.addEventListener('mouseup', onMouseUp);
+      });
+    }
+
+    function saveState() {
+      localStorage.setItem('antigravity_board_cards', JSON.stringify(cards));
+    }
+
+    function deleteCard(id, event) {
+      event.stopPropagation();
+      cards = cards.filter(c => c.id !== id);
+      saveState();
+      renderBoard();
+    }
+
+    // Modal Operations
+    const modalOverlay = document.getElementById('modal-overlay');
+    document.getElementById('btn-add-card').addEventListener('click', () => {
+      modalOverlay.style.display = 'flex';
+      document.getElementById('modal-title').focus();
+    });
+
+    document.getElementById('modal-cancel').addEventListener('click', () => {
+      modalOverlay.style.display = 'none';
+    });
+
+    document.getElementById('modal-submit').addEventListener('click', () => {
+      const title = document.getElementById('modal-title').value.trim();
+      const content = document.getElementById('modal-desc').value.trim();
+      const tag = document.getElementById('modal-tag').value;
+      const tagSelect = document.getElementById('modal-tag');
+      const tagLabel = tagSelect.options[tagSelect.selectedIndex].text;
+      const bulletsText = document.getElementById('modal-bullets').value.trim();
+      
+      if (!title) {
+        alert('Please give your card a title!');
+        return;
+      }
+
+      const bullets = bulletsText ? bulletsText.split('\n').map(s => s.trim()).filter(Boolean) : [];
+
+      const newCard = {
+        id: 'card-' + Date.now(),
+        x: 100 + Math.floor(Math.random() * 200),
+        y: 100 + Math.floor(Math.random() * 200),
+        tag: tag,
+        tagLabel: tagLabel,
+        title: title,
+        content: content || "Custom brainstorming note for Antigravity & House Of Growth.",
+        bullets: bullets,
+        code: "Custom Element"
+      };
+
+      cards.push(newCard);
+      saveState();
+      renderBoard();
+
+      // Reset modal
+      document.getElementById('modal-title').value = '';
+      document.getElementById('modal-desc').value = '';
+      document.getElementById('modal-bullets').value = '';
+      modalOverlay.style.display = 'none';
+    });
+
+    // Reset / Rearrange
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      if (confirm('Rearrange cards back to clean grid layout?')) {
+        cards = JSON.parse(JSON.stringify(initialCards));
+        saveState();
+        renderBoard();
+      }
+    });
+
+    // Copy State
+    document.getElementById('btn-copy-json').addEventListener('click', () => {
+      navigator.clipboard.writeText(JSON.stringify(cards, null, 2)).then(() => {
+        alert('Mood board JSON state copied to clipboard!');
+      });
+    });
+
+    // ==========================================
+    // DRAW.IO XML GENERATOR & EXPORT
+    // ==========================================
+    function escapeXml(unsafe) {
+      if (!unsafe) return "";
+      return unsafe.replace(/[<>&'"]/g, function (c) {
+        switch (c) {
+          case '<': return '&lt;';
+          case '>': return '&gt;';
+          case '&': return '&amp;';
+          case '\'': return '&apos;';
+          case '"': return '&quot;';
+        }
+      });
+    }
+
+    function generateDrawioXml() {
+      let cellsXml = '';
+      
+      cards.forEach((card, idx) => {
+        const cellId = `cell-${card.id || idx}`;
+        const headerId = `${cellId}-header`;
+        
+        // Pick accent color for draw.io
+        let colorHex = "#6366f1";
+        if (card.tag.includes('core')) colorHex = "#0284c7";
+        if (card.tag.includes('swarm')) colorHex = "#9333ea";
+        if (card.tag.includes('browser')) colorHex = "#e11d48";
+        if (card.tag.includes('skills')) colorHex = "#059669";
+        if (card.tag.includes('artifacts')) colorHex = "#d97706";
+
+        let contentFormatted = `&lt;b&gt;${escapeXml(card.title)}&lt;/b&gt;&lt;br/&gt;&lt;i&gt;${escapeXml(card.tagLabel)}&lt;/i&gt;&lt;hr/&gt;${escapeXml(card.content)}&lt;br/&gt;&lt;br/&gt;`;
+        if (card.bullets && card.bullets.length) {
+          card.bullets.forEach(b => {
+            contentFormatted += `• ${escapeXml(b)}&lt;br/&gt;`;
+          });
+        }
+        if (card.code) {
+          contentFormatted += `&lt;br/&gt;&lt;code&gt;${escapeXml(card.code)}&lt;/code&gt;`;
+        }
+
+        const width = 280;
+        const height = 180 + (card.bullets ? card.bullets.length * 20 : 0);
+
+        cellsXml += `
+        <mxCell id="${cellId}" value="${contentFormatted}" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#1e293b;strokeColor=${colorHex};strokeWidth=2;fontColor=#f8fafc;align=left;verticalAlign=top;spacing=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="${card.x}" y="${card.y}" width="${width}" height="${height}" as="geometry" />
+        </mxCell>`;
+      });
+
+      return `<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Antigravity Mood Board Generator" version="21.0.0">
+  <diagram id="Antigravity-Moodboard" name="Antigravity Overview">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" math="0" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        ${cellsXml}
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>`;
+    }
+
+    document.getElementById('btn-export-drawio').addEventListener('click', () => {
+      const xml = generateDrawioXml();
+      const blob = new Blob([xml], { type: 'application/vnd.jgraph.mxfile;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Antigravity - Architecture Mood Board.drawio';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // Initial render
+    renderBoard();
+  </script>
+</body>
+</html>

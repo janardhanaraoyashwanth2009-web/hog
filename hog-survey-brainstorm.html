@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>House of Growth — Value Assessment Survey Brainstorm</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=Caveat:wght@600&family=Playfair+Display:wght@500;700&family=Poppins:wght@400;600&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#f7f1e8;--paper:#fffdf8;--ink:#2b2420;--muted:#7a6d62;--terra:#c8643b;--gold:#d9a441;--green:#3f6b4f;--blue:#3b6e8f;--plum:#7b4b6a;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,sans-serif;background:var(--cream);color:var(--ink);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+  header{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--paper);border-bottom:1px solid #e8dccb;z-index:50}
+  .brand{font-family:Fraunces,serif;font-size:21px;font-weight:700}
+  .brand small{font-family:Inter;font-size:12px;color:var(--muted);font-weight:500;margin-left:8px}
+  .tools{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{border:1px solid #e0d2bf;background:#fff;padding:7px 12px;border-radius:8px;font:600 12.5px Inter;cursor:pointer;color:var(--ink)}
+  .btn:hover{background:#f3e9dc}
+  .btn.primary{background:var(--terra);color:#fff;border-color:var(--terra)}
+  .btn.drawio{background:#f08705;color:#fff;border-color:#f08705}
+  #wrap{flex:1;overflow:auto;position:relative}
+  #board{position:relative;width:3600px;height:2520px;background-image:radial-gradient(#d9cbb7 1px,transparent 1px);background-size:24px 24px}
+  .zone{position:absolute;border:2px dashed;border-radius:22px;pointer-events:none}
+  .zone h2{position:absolute;top:-22px;left:24px;background:var(--cream);padding:4px 14px;font-family:Fraunces,serif;font-size:26px}
+  .zone p{position:absolute;top:20px;left:28px;font-size:12.5px;color:var(--muted)}
+  .item{position:absolute;cursor:grab;border-radius:12px;box-shadow:0 6px 18px rgba(60,40,20,.14);transition:box-shadow .15s}
+  .item:hover{box-shadow:0 10px 28px rgba(60,40,20,.24)}
+  .item.dragging{cursor:grabbing;box-shadow:0 18px 40px rgba(60,40,20,.34);transform:rotate(-0.6deg)}
+  .item.selected{outline:3px solid var(--terra);outline-offset:2px}
+  .note{background:var(--paper);padding:14px 16px;border-top:6px solid var(--terra);overflow:auto}
+  .note .t{font-family:Fraunces,serif;font-weight:700;font-size:16px;margin-bottom:6px}
+  .note .b{font-size:12.5px;line-height:1.5;white-space:pre-wrap;color:#4a3f37}
+  .sticky{background:#fde68a;padding:14px;font-family:Caveat,cursive;font-size:23px;line-height:1.15;border-radius:4px;border-left:7px solid #e5b84a;transform:rotate(-1.2deg);overflow:auto}
+  .sticky .t{display:none}.sticky .b{white-space:pre-wrap}
+  .photo{background:#fff;padding:8px 8px 30px}
+  .photo img{width:100%;height:calc(100% - 4px);object-fit:cover;border-radius:6px;display:block;pointer-events:none}
+  .photo .cap{position:absolute;bottom:6px;left:10px;right:10px;font-family:Caveat,cursive;font-size:20px;text-align:center}
+  .ctrl{position:absolute;top:-12px;right:-12px;display:none;gap:4px}
+  .item:hover .ctrl{display:flex}
+  .ctrl span{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .rs{position:absolute;right:0;bottom:0;width:16px;height:16px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 50%,rgba(0,0,0,.25) 50%);border-bottom-right-radius:12px}
+  [contenteditable=true]{outline:2px dashed var(--gold);cursor:text}
+  #stylebar{position:fixed;top:72px;right:16px;width:250px;background:var(--paper);border:1px solid #e0d2bf;border-radius:14px;padding:14px;box-shadow:0 10px 30px rgba(60,40,20,.2);z-index:60;display:none;font-size:12px}
+  #stylebar h4{font-family:Fraunces,serif;font-size:15px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+  #stylebar h4 span{cursor:pointer;color:var(--muted)}
+  #stylebar label{display:flex;justify-content:space-between;align-items:center;margin:7px 0;color:var(--muted);font-weight:600}
+  #stylebar select,#stylebar input[type=number]{width:120px;padding:4px;border:1px solid #e0d2bf;border-radius:6px;font:12px Inter}
+  #stylebar input[type=color]{width:40px;height:26px;border:none;background:none;cursor:pointer}
+  #stylebar .sw{display:flex;gap:5px;margin:4px 0 8px}
+  #stylebar .sw i{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px #ccc}
+  .marquee{position:absolute;border:1.5px dashed #c8643b;background:rgba(200,100,59,.08);z-index:99999;pointer-events:none}
+  #rtb{position:fixed;display:none;gap:4px;align-items:center;background:#2b2420;padding:6px;border-radius:10px;z-index:300;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  #rtb select,#rtb button{background:#3d342e;color:#f7f1e8;border:none;border-radius:6px;padding:5px 8px;font:12px Inter;cursor:pointer}
+  #rtb button:hover{background:#c8643b}
+  #rtb label{color:#f7f1e8;font:700 13px Inter;display:flex;align-items:center;gap:2px;padding:0 4px;cursor:pointer}
+  #rtb input[type=color]{width:22px;height:22px;border:none;background:none;cursor:pointer}
+  .b ul{padding-left:18px}
+  .modal{position:fixed;inset:0;background:rgba(40,30,20,.45);display:none;align-items:center;justify-content:center;z-index:100}
+  .modal .box{background:var(--paper);border-radius:14px;padding:22px;width:440px}
+  .box h3{font-family:Fraunces,serif;margin-bottom:12px}
+  .box label{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin:10px 0 4px}
+  .box input,.box textarea,.box select{width:100%;padding:9px;border:1px solid #e0d2bf;border-radius:8px;font:13px Inter}
+  .box .row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+  .hint{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:var(--ink);color:#f7f1e8;font-size:12px;padding:7px 16px;border-radius:99px;opacity:.88;pointer-events:none;white-space:nowrap}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">House of Growth <small>Value Assessment Survey · Brainstorming Board</small></div>
+  <div class="tools">
+    <button class="btn" onclick="openModal('note')">+ Question Card</button>
+    <button class="btn" onclick="openModal('sticky')">+ Sticky</button>
+    <button class="btn" onclick="openModal('photo')">+ Image</button>
+    <button class="btn" id="snapBtn" onclick="toggleSnap()" title="Snap cards to a 24px grid">▦ Snap: on</button>
+    <button class="btn" onclick="resetBoard()">↺ Reset</button>
+    <button class="btn primary" onclick="saveToFolder()" title="Saves hog-survey-brainstorm.json into your folder">💾 Save</button>
+    <button class="btn" onclick="saveJSON()" title="Download a copy to share">⬇ Export (.json)</button>
+    <button class="btn" onclick="document.getElementById('loadf').click()">⬆ Load board</button>
+    <input type="file" id="loadf" accept=".json" hidden onchange="loadJSON(this)">
+    <button class="btn drawio" onclick="exportDrawio()">Export to draw.io</button>
+  </div>
+</header>
+<div id="wrap"><div id="board"></div></div>
+
+<div id="stylebar">
+  <h4>Style <small id="selCount" style="font:600 11px Inter;color:#c8643b"></small><span onclick="selectItem(null)">✕</span></h4>
+  <label>Font <select id="sFont">
+    <option value="">Default</option><option value="Inter">Inter</option><option value="Fraunces">Fraunces (serif)</option>
+    <option value="Caveat">Caveat (handwritten)</option><option value="Georgia">Georgia</option><option value="Playfair Display">Playfair Display</option>
+    <option value="Poppins">Poppins</option><option value="DM Sans">DM Sans</option><option value="Courier New">Courier (mono)</option></select></label>
+  <label>Text size <input type="number" id="sSize" min="8" max="72"></label>
+  <label>Title size <input type="number" id="sTSize" min="8" max="96"></label>
+  <label>Bold text <input type="checkbox" id="sBold"></label>
+  <label>Align <select id="sAlign"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
+  <label>Text colour <input type="color" id="sFc"></label>
+  <label>Background <input type="color" id="sBg"></label>
+  <label>Accent colour <input type="color" id="sCol"></label>
+  <div class="sw" id="sSw"></div>
+  <label title="If on, moving between zones won't change the colour">Lock colour <input type="checkbox" id="sLock"></label>
+  <button class="btn" style="width:100%;margin-top:6px" onclick="clearStyle()">Reset style</button>
+</div>
+
+<div id="rtb">
+  <select id="rFont" title="Font for selected text"><option value="">Font…</option><option>Inter</option><option>Fraunces</option><option>Caveat</option><option>Georgia</option><option>Playfair Display</option><option>Poppins</option><option>DM Sans</option><option>Courier New</option></select>
+  <select id="rSize" title="Size for selected text"><option value="">Size…</option><option>10</option><option>12</option><option>13</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>32</option><option>40</option></select>
+  <button onclick="rcmd('bold')" title="Bold"><b>B</b></button>
+  <button onclick="rcmd('italic')" title="Italic"><i>I</i></button>
+  <button onclick="rcmd('underline')" title="Underline"><u>U</u></button>
+  <button onclick="rcmd('strikeThrough')" title="Strikethrough"><s>S</s></button>
+  <label title="Text colour">A<input type="color" id="rColor" value="#c8643b"></label>
+  <label title="Highlight">🖍<input type="color" id="rHi" value="#fde68a"></label>
+  <button onclick="rcmd('insertUnorderedList')" title="Bullets">•≡</button>
+  <button onclick="rclear()" title="Clear formatting of selection">⌫ fmt</button>
+  <button onclick="endEdit()" title="Done">✓ Done</button>
+</div>
+
+<div class="hint">Click to select · Shift/⌘-click or drag empty space to multi-select · drag to move (colour follows zone) · double-click text to edit & format words</div>
+
+<div class="modal" id="modal"><div class="box">
+  <h3 id="mTitle">Add</h3>
+  <div id="fText"><label>Title / Question Header</label><input id="mT"><label>Question & Options</label><textarea id="mB" rows="5"></textarea></div>
+  <div id="fImg"><label>Upload image</label><input type="file" id="mF" accept="image/*"><label>…or image URL</label><input id="mU" placeholder="https://..."><label>Caption</label><input id="mC"></div>
+  <label>Zone Colour</label><select id="mCol">
+    <option value="#c8643b">Terracotta (Outreach & Framing)</option>
+    <option value="#3f6b4f">Green (Part 1: Value & Intention)</option>
+    <option value="#d9a441">Gold (Part 2: Offer, Friction & Price)</option>
+    <option value="#3b6e8f">Blue (Part 3: Audience, Coaching & Opt-in)</option>
+    <option value="#7b4b6a">Plum (Signal Decoder & Parking Lot)</option>
+  </select>
+  <div class="row"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="submitModal()">Add to board</button></div>
+</div></div>
+
+<script>
+const ZONES = [
+  {id:'frame',  x:48,   y:72,   w:1032, h:1128, title:'1. OUTREACH & FRAMING', sub:'How we invite people to fill it + setting honest expectations (~2–3 mins)', col:'#c8643b'},
+  {id:'part1',  x:1128, y:72,   w:1152, h:1128, title:'2. PART 1 — VALUE & INTENTION', sub:'What people actually crave right now (formats, unmet needs, growth + tribe)', col:'#3f6b4f'},
+  {id:'part2',  x:2328, y:72,   w:1200, h:1128, title:'3. PART 2 — OFFER, FRICTION & PRICE', sub:'Does our exact proposal (10–16 ppl, cafés, ₹900) make sense to them?', col:'#d9a441'},
+  {id:'part3',  x:48,   y:1272, w:1704, h:1152, title:'4. PART 3 — AUDIENCE, COACHING & PILOT INVITE', sub:'Who is answering, Coaching ↔ Events flywheel & early seat opt-in', col:'#3b6e8f'},
+  {id:'decode', x:1800, y:1272, w:1728, h:1152, title:'5. SIGNAL DECODER & PARKING LOT', sub:'How we read the results, pick Pilot 1, and park debate ideas', col:'#7b4b6a'},
+];
+
+const SEED = [
+  // ZONE 1: OUTREACH & FRAMING
+  {type:'note',x:72,y:144,w:480,h:288,col:'#c8643b',t:'Intro Blurb (WhatsApp / LinkedIn / DMs)',b:'"Hey! We\'re testing an idea in Kondapur / Gachibowli called House of Growth — small, curated 90–120 min offline gatherings (10–16 people) over chai/coffee focused on real conversations, storytelling, and shared experiences (zero pitching, phone-light).\n\nBefore we lock in our first 3 sessions, could you take 2 minutes to tell us what you\'d actually find valuable — and be brutally honest if this sounds weird or overpriced? [Link]"'},
+  {type:'note',x:576,y:144,w:480,h:240,col:'#c8643b',t:'Survey Design Rules',b:'• Length: 9–11 questions max (~2–3 mins)\n• Goal A: Learn what people truly value on weekends\n• Goal B: Stress-test our format + ₹900 price\n• Avoid polite "yes" bias — ask about past behavior, friction & trade-offs\n• Platform: Google Forms, Tally, or Typeform'},
+  {type:'note',x:72,y:456,w:480,h:216,col:'#c8643b',t:'Pre-Q4 Concept Explainer (2 lines)',b:'Place right above Part 2 (Q4):\n\n"We\'re proposing 90–120 min, RSVP-only gatherings for 10–16 people at partner cafés in Kondapur / Gachibowli, with a host/moderator, chai & snacks, and a strict no-pitching rule."'},
+  {type:'sticky',x:576,y:408,w:456,h:168,col:'#c8643b',b:'Key rule: Ask for BRUTAL honesty.\nPolite "sounds great!" kills pilots; honest objections save them.'},
+  {type:'note',x:72,y:696,w:984,h:192,col:'#c8643b',t:'Distribution Channels for This Survey',b:'• Personal outreach: 20–30 direct messages/week to Hyderabad network\n• Podcast guests: ask live in min 20–23 ("Would you pay ₹900 or spend Sunday differently?") + share link with their circle\n• Local communities: gated-community WhatsApp, coworking (CoKarma), book clubs, LinkedIn / Insta stories'},
+  {type:'sticky',x:72,y:912,w:456,h:168,col:'#c8643b',b:'Tip: Add a hidden/optional "Where did you hear about this?" field so we know which channel converts!'},
+
+  // ZONE 2: PART 1 — VALUE & INTENTION
+  {type:'note',x:1152,y:144,w:528,h:312,col:'#3f6b4f',t:'Q1. What\'s hardest to find right now? (Pick up to 2)',b:'When it comes to meeting people or spending a weekend morning/evening in Hyderabad, what\'s hardest to find?\n\n☐ Genuine conversations beyond small talk or work\n☐ Meeting new people outside my office / existing circle\n☐ A screen-free, low-pressure space to reflect or unwind\n☐ Practical learning or fresh perspectives on life/career/money\n☐ Something fun with partner/friends besides dinner/bars\n☐ Honestly, I\'m pretty satisfied with my current routine'},
+  {type:'note',x:1704,y:144,w:552,h:360,col:'#3f6b4f',t:'Q2. Which formats would you leave the house for? (Pick up to 3)',b:'☐ The Unfinished Chapter — book swap + 2-min story on why it mattered\n☐ Stories We Never Tell — guided storytelling circle (passing always OK)\n☐ Life at the Crossroads — paired deep listening on a life/career decision\n☐ Beyond Small Talk — curated prompt-based conversations with strangers\n☐ Walk, Talk & Grow — morning walk + structured conversation\n☐ Practical themes (Money Without Shame, AI for Everyday Life, Relationship Reset)\n☐ None of these — I\'d prefer something else [short text]'},
+  {type:'note',x:1152,y:480,w:528,h:288,col:'#3f6b4f',t:'Q3. What makes an offline gathering worth your time? (Pick up to 2)',b:'☐ Leaving with at least one real connection or follow-up friend\n☐ Hearing honest stories that give me a new perspective\n☐ Strong moderation so it\'s not awkward or dominated by one person\n☐ Zero networking pitches or salesy vibes\n☐ A great café/venue with good chai, coffee, and snacks'},
+  {type:'note',x:1704,y:528,w:552,h:312,col:'#3f6b4f',t:'Deep-Dive Probes (For 1-on-1s & Podcast)',b:'Use in live conversations (too long for a 2-min form):\n• Intention: "In the last 3 months, when did you want deeper connection? What did you actually do?"\n• Growth + Tribe: "Do you prefer growing alone (books/YouTube) or with peers? When do peers help vs. feel like noise?"\n• Tribe definition: "What stage of life or energy do the people you want in your corner have?"\n• Past wins/regrets: "Think of the last meetup you attended — did anything real come out of it?"'},
+  {type:'sticky',x:1152,y:816,w:480,h:168,col:'#3f6b4f',b:'Debate: Should Q2 include "The Quiet Hour" or keep it to 6 options so people don\'t get choice fatigue?'},
+  {type:'sticky',x:1680,y:864,w:528,h:168,col:'#3f6b4f',b:'Idea: Let people rank their #1 pick in Q2 instead of just checking 3 — clearer Pilot 1 winner!'},
+
+  // ZONE 3: PART 2 — OFFER, FRICTION & PRICE
+  {type:'note',x:2352,y:144,w:552,h:192,col:'#d9a441',t:'Q4. Clarity & Appeal (1–5 Scale)',b:'At first glance, how clear and appealing does this sound to you?\n\n1 — Confusing / not for me\n2 — Intriguing, but unclear\n3 — Neutral / maybe\n4 — Clear & interesting\n5 — Crystal clear, I\'d love this'},
+  {type:'note',x:2928,y:144,w:576,h:240,col:'#d9a441',t:'Q5. Comfort Showing Up Solo (Pick 1)',b:'How comfortable are you showing up alone to a curated room of 10–16 strangers?\n\n○ Totally comfortable — that\'s the point\n○ A little nervous, but fine if it\'s well-hosted\n○ I\'d only come if I could bring a friend or partner\n○ Not comfortable at all'},
+  {type:'note',x:2352,y:360,w:552,h:288,col:'#d9a441',t:'Q6. The Honest Price Check (Acid Test)',b:'Tickets: ₹900 solo (₹1,500 couple, ₹600/person for groups of 3+), including chai/snacks & venue. How does that feel?\n\n○ Fair — I\'d pay ₹900 once to try it, and again if it\'s good\n○ Fair for group/couple (₹600–₹750 pp), ₹900 solo feels steep\n○ Too expensive — I\'d only pay under ₹500\n○ I wouldn\'t pay for a conversation event'},
+  {type:'note',x:2928,y:408,w:576,h:288,col:'#d9a441',t:'Q7. Dealbreakers — What stops you booking? (Pick up to 2)',b:'☐ Worried it might feel awkward, forced, or like "group therapy"\n☐ Not sure if the right kind of people will be in the room\n☐ Ticket price\n☐ Travel / traffic / timing\n☐ Don\'t know the hosts yet — want to see a clip/podcast first\n☐ Nothing — send me the invite!'},
+  {type:'note',x:2352,y:672,w:552,h:240,col:'#d9a441',t:'Q8. Best Day & Time Slot (Pick 1)',b:'If you were to attend, when works best for you?\n\n○ Saturday morning (9:30–11:30 AM)\n○ Saturday evening (5:00–7:00 PM)\n○ Sunday morning (9:30–11:30 AM)\n○ Sunday afternoon / brunch (11:30 AM–1:30 PM)\n○ Friday evening (6:30–8:30 PM)'},
+  {type:'sticky',x:2928,y:720,w:552,h:192,col:'#d9a441',b:'Check: In Q7, "want to see a clip/podcast first" directly validates our podcast-first strategy! 🎙️'},
+  {type:'sticky',x:2352,y:936,w:552,h:168,col:'#d9a441',b:'Optional follow-up for 1-on-1s: "What do you compare ₹900 against — a movie + dinner, or a workshop?"'},
+
+  // ZONE 4: PART 3 — AUDIENCE, COACHING & PILOT INVITE
+  {type:'note',x:72,y:1344,w:528,h:288,col:'#3b6e8f',t:'Q9. Audience Segment (Optional)',b:'Which best describes you right now? (Helps us curate the room)\n\n○ Moved to Hyderabad in the last 1–3 years\n○ Working professional in/around Gachibowli / Kondapur / HITEC City\n○ Navigating a career or life transition\n○ Looking for couple / friend-group experiences\n○ Avid reader / creative / wellness-focused\n○ Other: ___'},
+  {type:'note',x:624,y:1344,w:528,h:216,col:'#3b6e8f',t:'Q10. Early Pilot 1 Invite (Optional)',b:'Want an early invite when we launch Pilot 1 (16 seats)?\n\n• Name\n• WhatsApp number or Email\n\n(Converts warm survey respondents directly into your Pilot 1 waitlist!)'},
+  {type:'note',x:1176,y:1344,w:552,h:312,col:'#3b6e8f',t:'NEW Q11 Candidate — Coaching ↔ Events Interest',b:'If House of Growth also offered short coaching alongside community events, which would interest you most?\n\n○ 1-on-1 coaching on a personal/career goal, then join group events\n○ Attend group events first, and explore 1-on-1 coaching later\n○ Being coached in facilitation/storytelling to co-host future events\n○ Just the community events for now\n○ Not sure yet'},
+  {type:'note',x:72,y:1680,w:528,h:312,col:'#3b6e8f',t:'Coaching Deep-Dive (1-on-1 / Follow-up)',b:'• Entry trigger: "Would a 15-min 1-on-1 clarity/coaching chat beforehand make showing up to a room of strangers easier, or feel like friction?"\n• Post-event depth: "After a breakthrough session, would you want 1-on-1 coaching, a 4-person accountability pod, or just the next event?"\n• Boundary: Always frame clearly as coaching & facilitation — NEVER therapy.'},
+  {type:'note',x:624,y:1608,w:528,h:312,col:'#3b6e8f',t:'Host / Volunteer Coaching Probes',b:'For scaling beyond 2 founders:\n• "Have you ever wanted to get better at facilitating rooms or public speaking in a low-risk setting?"\n• "If we coached you in hosting + storytelling (plus free access / ₹1k–3k stipend) to co-host, what excites vs. intimidates you?"\n• "How many events would you attend first before co-hosting?"'},
+  {type:'sticky',x:1176,y:1680,w:528,h:192,col:'#3b6e8f',b:'Decision needed: Keep Coaching as Q11 in the main survey, or test it only with people who opt in at Q10?'},
+  {type:'sticky',x:72,y:2040,w:528,h:168,col:'#3b6e8f',b:'Watch out: Keep total form time under 3 minutes! Every extra question drops completion rate.'},
+
+  // ZONE 5: SIGNAL DECODER & PARKING LOT
+  {type:'note',x:1824,y:1344,w:552,h:240,col:'#7b4b6a',t:'Signal 1 — Clarity & Positioning (Q4 + Q7)',b:'• If Q4 averages < 3.5 OR Q7 spikes on "awkward / group therapy / networking":\n→ Tighten the landing page & WhatsApp copy BEFORE spending a rupee on ads or venues.\n• If Q7 spikes on "don\'t know hosts yet":\n→ Record 3 podcast episodes & ship clips first.'},
+  {type:'note',x:2400,y:1344,w:552,h:240,col:'#7b4b6a',t:'Signal 2 — Picking Pilot 1 (Q2 + Q8 + Q9)',b:'• Whichever of The Unfinished Chapter, Stories We Never Tell, or Life at the Crossroads wins Q2 becomes Pilot 1.\n• Cross-check Q2 × Q9 to see WHICH customer segment wants WHICH format.\n• Lock the #1 time slot from Q8.'},
+  {type:'note',x:2976,y:1344,w:528,h:240,col:'#7b4b6a',t:'Signal 3 — Pricing Strategy (Q6)',b:'• If "Fair for ₹900 solo" leads → launch standard pricing.\n• If "Fair for ₹600–₹750 group/couple, ₹900 solo feels steep" leads → market the ₹1,500 couple & ₹600 group-of-3+ tiers front and center to hit 12+ paid seats fast.'},
+  {type:'note',x:1824,y:1608,w:552,h:240,col:'#7b4b6a',t:'Signal 4 — Coaching Flywheel Pull (Q11)',b:'• High interest in 1-on-1 coaching → test a "Clarity Call + Pilot Seat" bundle.\n• High interest in "coached to co-host" → tag those respondents immediately as your first volunteer/co-host bench!'},
+  {type:'note',x:2400,y:1608,w:1104,h:240,col:'#7b4b6a',t:'Target Sample & Next Steps',b:'1. Review & edit cards on this board with your co-founder (cut anything redundant).\n2. Aim for 30–50 honest responses across Kondapur / Gachibowli (mix of friends, 2nd-degree network, local groups).\n3. Run 5–10 live 1-on-1 / podcast conversations using the deep-dive probes.\n4. Review signals after 7 days → lock Pilot 1 format, date, café venue, and pricing message.'},
+  {type:'sticky',x:1824,y:1896,w:528,h:192,col:'#7b4b6a',b:'Parking Lot — drop wild ideas, extra questions, or things to cut right here! 👇'},
+  {type:'sticky',x:2400,y:1896,w:528,h:192,col:'#7b4b6a',b:'Open question: Should we offer a ₹200 discount code to everyone who finishes the survey? 🎟️'},
+];
+
+const KEY='hog_survey_board_v1';
+let items = JSON.parse(localStorage.getItem(KEY) || 'null') || SEED.map((s,i)=>({...s,id:'s'+i}));
+const board=document.getElementById('board');
+let z=10, pendingType='note';
+
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){console.warn('Storage full – use Save')} }
+
+function render(){
+  board.innerHTML='';
+  ZONES.forEach(zn=>{
+    const d=document.createElement('div');d.className='zone';
+    Object.assign(d.style,{left:zn.x+'px',top:zn.y+'px',width:zn.w+'px',height:zn.h+'px',borderColor:zn.col});
+    d.innerHTML=`<h2 style="color:${zn.col}">${zn.title}</h2><p>${zn.sub}</p>`;board.appendChild(d);
+  });
+  items.forEach(it=>board.appendChild(makeEl(it)));
+}
+
+const G=24; let snap=localStorage.getItem('hog_survey_snap')!=='0';
+const sn=v=>snap?Math.round(v/G)*G:Math.round(v);
+function clean(h){return String(h||'').replace(/<\s*(script|style|iframe)[^>]*>[\s\S]*?<\/\s*\1>/gi,'').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi,'');}
+function fhtml(it,k){return it.rich?clean(it[k]):esc(it[k]||'').replace(/\n/g,'<br>');}
+
+function makeEl(it){
+  const el=document.createElement('div');
+  el.className='item '+it.type; el.dataset.id=it.id;
+  Object.assign(el.style,{left:it.x+'px',top:it.y+'px',width:it.w+'px',height:it.h+'px',zIndex:it.z||1});
+  if(it.type==='note') el.style.borderTopColor=it.col||'#c8643b';
+  if(it.type==='sticky') el.style.borderLeftColor=it.col||'#e5b84a';
+  if(it.bg) el.style.background=it.bg;
+  if(sel.has(it.id)) el.classList.add('selected');
+  if(it.type==='photo'){
+    const s=it.data||it.url||'';
+    el.innerHTML=`<img src="${s}"><div class="cap" data-f="cap">${fhtml(it,'cap')}</div>`;
+  } else {
+    el.innerHTML=`<div class="t" data-f="t">${fhtml(it,'t')}</div><div class="b" data-f="b">${fhtml(it,'b')}</div>`;
+  }
+  el.insertAdjacentHTML('beforeend','<div class="ctrl"><span title="Bring to front" data-a="front">▲</span><span title="Duplicate" data-a="dup">⧉</span><span title="Delete" data-a="del">✕</span></div><div class="rs"></div>');
+  applyText(el,it);
+  el.querySelector('.ctrl').addEventListener('mousedown',e=>{e.stopPropagation();const a=e.target.dataset.a;
+    if(a==='del'){items=items.filter(x=>x.id!==it.id);sel.delete(it.id);el.remove();save();updateBar();}
+    if(a==='dup'){const c={...it,id:'s'+Date.now(),x:it.x+G,y:it.y+G,z:++z};items.push(c);board.appendChild(makeEl(c));save();}
+    if(a==='front'){it.z=++z;el.style.zIndex=it.z;save();}});
+  el.querySelectorAll('[data-f]').forEach(f=>{
+    f.addEventListener('dblclick',e=>{e.stopPropagation();startEdit(f,it);});
+    f.addEventListener('mousedown',e=>{if(f.isContentEditable)e.stopPropagation();});
+  });
+  el.addEventListener('mousedown',e=>{
+    if(e.target.classList.contains('rs'))return;
+    e.preventDefault();
+    const multi=e.shiftKey||e.metaKey||e.ctrlKey;
+    if(multi){ if(sel.has(it.id)){sel.delete(it.id);paintSel();return;} sel.add(it.id); }
+    else if(!sel.has(it.id)){ sel=new Set([it.id]); }
+    primary=it.id;paintSel();
+    const group=items.filter(x=>sel.has(x.id)).map(x=>({x,ox:x.x,oy:x.y,el:board.querySelector(`[data-id="${x.id}"]`)}));
+    group.forEach(g=>{g.x.z=++z;g.el.style.zIndex=g.x.z;g.el.classList.add('dragging');});
+    const sx=e.clientX,sy=e.clientY;let moved=false;
+    const mv=m=>{moved=true;const dx=m.clientX-sx,dy=m.clientY-sy;
+      group.forEach(g=>{g.x.x=Math.max(0,sn(g.ox+dx));g.x.y=Math.max(0,sn(g.oy+dy));g.el.style.left=g.x.x+'px';g.el.style.top=g.x.y+'px';});};
+    const up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);
+      group.forEach(g=>g.el.classList.remove('dragging'));
+      if(moved) group.forEach(g=>recolorByZone(g.x));save();};
+    document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
+  });
+  el.querySelector('.rs').addEventListener('mousedown',e=>{
+    e.stopPropagation();e.preventDefault();const sx=e.clientX,sy=e.clientY,ow=it.w,oh=it.h;
+    const mv=m=>{it.w=Math.max(120,sn(ow+m.clientX-sx));it.h=Math.max(72,sn(oh+m.clientY-sy));el.style.width=it.w+'px';el.style.height=it.h+'px';};
+    const up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);save();};
+    document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
+  });
+  return el;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+// ---------- rich text editing ----------
+const rtb=document.getElementById('rtb');let editing=null,savedRange=null;
+function startEdit(f,it){
+  if(editing) endEdit();
+  editing={f,it};f.contentEditable=true;f.focus();
+  const r=f.getBoundingClientRect();rtb.style.display='flex';
+  rtb.style.left=Math.max(8,Math.min(window.innerWidth-rtb.offsetWidth-8,r.left))+'px';
+  rtb.style.top=Math.max(66,r.top-rtb.offsetHeight-8)+'px';
+}
+function endEdit(){
+  if(!editing)return;const {f,it}=editing;f.contentEditable=false;
+  it[f.dataset.f]=clean(f.innerHTML);it.rich=true;
+  ['t','b','cap'].forEach(k=>{if(k!==f.dataset.f&&it[k]!=null&&!/<[a-z]/i.test(it[k]))it[k]=esc(it[k]).replace(/\n/g,'<br>');});
+  editing=null;savedRange=null;rtb.style.display='none';save();
+}
+document.addEventListener('selectionchange',()=>{const s=getSelection();if(editing&&s.rangeCount&&editing.f.contains(s.anchorNode))savedRange=s.getRangeAt(0).cloneRange();});
+document.addEventListener('mousedown',e=>{if(editing&&!editing.f.contains(e.target)&&!rtb.contains(e.target))endEdit();},true);
+function restore(){if(!savedRange)return false;const s=getSelection();s.removeAllRanges();s.addRange(savedRange);return !savedRange.collapsed;}
+function wrapStyle(st){
+  if(!restore()){toast('Select some text first');return;}
+  const r=savedRange,span=document.createElement('span');Object.assign(span.style,st);
+  const frag=r.extractContents();
+  frag.querySelectorAll('span').forEach(s=>Object.keys(st).forEach(k=>s.style[k]=''));
+  span.appendChild(frag);r.insertNode(span);
+  const s=getSelection(),nr=document.createRange();nr.selectNodeContents(span);s.removeAllRanges();s.addRange(nr);savedRange=nr.cloneRange();
+}
+function rcmd(c,v){restore();document.execCommand(c,false,v);editing&&editing.f.focus();}
+function rclear(){if(!restore())return;const t=savedRange.toString();savedRange.deleteContents();savedRange.insertNode(document.createTextNode(t));}
+rtb.addEventListener('mousedown',e=>{if(e.target.tagName==='BUTTON')e.preventDefault();});
+rFont.onchange=e=>{wrapStyle({fontFamily:e.target.value?`'${e.target.value}',sans-serif`:''});e.target.value='';};
+rSize.onchange=e=>{wrapStyle({fontSize:e.target.value+'px'});e.target.value='';};
+rColor.oninput=e=>wrapStyle({color:e.target.value});
+rHi.oninput=e=>wrapStyle({backgroundColor:e.target.value});
+
+// ---------- selection & styling ----------
+let sel=new Set(),primary=null;
+function applyText(el,it){
+  const t=el.querySelector('.t'),b=el.querySelector('.b'),cap=el.querySelector('.cap');
+  [t,b,cap].forEach(n=>{if(!n)return;n.style.fontFamily=it.font?`'${it.font}',sans-serif`:'';n.style.color=it.fc||'';n.style.textAlign=it.align||'';});
+  if(b){b.style.fontSize=it.fs?it.fs+'px':'';b.style.fontWeight=it.bold?'700':'';}
+  if(cap){cap.style.fontSize=it.fs?it.fs+'px':'';cap.style.fontWeight=it.bold?'700':'';}
+  if(t) t.style.fontSize=it.tfs?it.tfs+'px':'';
+}
+function zoneAt(it){const cx=it.x+it.w/2,cy=it.y+it.h/2;return ZONES.find(z=>cx>=z.x&&cx<=z.x+z.w&&cy>=z.y-40&&cy<=z.y+z.h);}
+function recolorByZone(it){
+  if(it.lock||it.type==='photo')return;const zn=zoneAt(it);if(!zn||it.col===zn.col)return;
+  it.col=zn.col;refresh(it);
+}
+function refresh(it){const old=board.querySelector(`[data-id="${it.id}"]`);if(old)old.replaceWith(makeEl(it));}
+const SW=['#c8643b','#3f6b4f','#d9a441','#3b6e8f','#7b4b6a','#2b2420','#fde68a','#fffdf8'];
+document.getElementById('sSw').innerHTML=SW.map(c=>`<i style="background:${c}" title="Accent ${c}" data-c="${c}"></i>`).join('');
+document.getElementById('sSw').onclick=e=>{const c=e.target.dataset.c;if(c)setProp('col',c);};
+function selected(){return items.filter(x=>sel.has(x.id));}
+function cur(){return items.find(x=>x.id===primary)||selected()[0];}
+function paintSel(){board.querySelectorAll('.item').forEach(n=>n.classList.toggle('selected',sel.has(n.dataset.id)));updateBar();}
+function selectItem(id){sel=id?new Set([id]):new Set();primary=id;paintSel();}
+function updateBar(){const bar=document.getElementById('stylebar');if(!sel.size){bar.style.display='none';return;}
+  bar.style.display='block';document.getElementById('selCount').textContent=sel.size>1?`${sel.size} selected`:'';fillBar(cur());}
+function fillBar(it){ if(!it)return;
+  const def={note:'#fffdf8',sticky:'#fde68a',photo:'#ffffff'}[it.type];
+  sFont.value=it.font||'';sSize.value=it.fs||(it.type==='sticky'?23:12.5);sTSize.value=it.tfs||16;sBold.checked=!!it.bold;
+  sAlign.value=it.align||(it.type==='photo'?'center':'left');sFc.value=it.fc||'#2b2420';sBg.value=it.bg||def;sCol.value=it.col||'#c8643b';sLock.checked=!!it.lock;
+}
+function setProp(k,v){selected().forEach(it=>{it[k]=v;if(k==='col')it.lock=true;refresh(it);});save();}
+[['sFont','font'],['sSize','fs',Number],['sTSize','tfs',Number],['sAlign','align'],['sFc','fc'],['sBg','bg'],['sCol','col']].forEach(([id,k,f])=>
+  document.getElementById(id).addEventListener('input',e=>setProp(k,f?f(e.target.value):e.target.value)));
+sBold.onchange=e=>setProp('bold',e.target.checked);
+sLock.onchange=e=>{selected().forEach(it=>it.lock=e.target.checked);save();};
+function clearStyle(){selected().forEach(it=>{['font','fs','tfs','bold','align','fc','bg','lock'].forEach(k=>delete it[k]);const zn=zoneAt(it);if(zn&&it.type!=='photo')it.col=zn.col;refresh(it);});save();}
+function deleteSelected(){if(!sel.size)return;items=items.filter(x=>!sel.has(x.id));sel.clear();render();save();updateBar();}
+function toggleSnap(){snap=!snap;localStorage.setItem('hog_survey_snap',snap?'1':'0');document.getElementById('snapBtn').textContent=(snap?'▦ Snap: on':'▢ Snap: off');
+  if(snap){items.forEach(it=>{it.x=sn(it.x);it.y=sn(it.y);});render();save();}}
+
+const wrapEl=document.getElementById('wrap');
+wrapEl.addEventListener('mousedown',e=>{
+  if(!(e.target.id==='board'||e.target.id==='wrap'||e.target.classList.contains('zone')))return;
+  const add=e.shiftKey||e.metaKey||e.ctrlKey; if(!add){sel.clear();paintSel();}
+  const br=board.getBoundingClientRect(),x0=e.clientX-br.left,y0=e.clientY-br.top,base=new Set(sel);
+  const m=document.createElement('div');m.className='marquee';board.appendChild(m);
+  const mv=ev=>{const x1=ev.clientX-br.left,y1=ev.clientY-br.top,L=Math.min(x0,x1),T=Math.min(y0,y1),W=Math.abs(x1-x0),H=Math.abs(y1-y0);
+    Object.assign(m.style,{left:L+'px',top:T+'px',width:W+'px',height:H+'px'});
+    sel=new Set(base);items.forEach(it=>{if(it.x<L+W&&it.x+it.w>L&&it.y<T+H&&it.y+it.h>T)sel.add(it.id);});paintSel();};
+  const up=()=>{m.remove();document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);};
+  document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
+});
+document.addEventListener('keydown',e=>{
+  if(editing||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();if(sel.size&&confirm(`Delete ${sel.size} item(s)?`))deleteSelected();}
+  if(e.key==='Escape')selectItem(null);
+  if((e.metaKey||e.ctrlKey)&&e.key==='a'){e.preventDefault();sel=new Set(items.map(x=>x.id));paintSel();}
+  if((e.metaKey||e.ctrlKey)&&e.key==='s'){e.preventDefault();saveToFolder();}
+  const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(d&&sel.size){e.preventDefault();const s=e.shiftKey||snap?G:1;selected().forEach(it=>{it.x=Math.max(0,it.x+d[0]*s);it.y=Math.max(0,it.y+d[1]*s);refresh(it);});save();}
+});
+
+// ---------- modal & drop ----------
+function viewPos(){const w=document.getElementById('wrap');return {x:sn(w.scrollLeft+w.clientWidth/2-180),y:sn(w.scrollTop+w.clientHeight/2-100)};}
+function openModal(t){pendingType=t;document.getElementById('mTitle').textContent='Add '+({note:'question card',sticky:'sticky note',photo:'image'})[t];
+  document.getElementById('fText').style.display=t==='photo'?'none':'block';document.getElementById('fImg').style.display=t==='photo'?'block':'none';
+  document.getElementById('modal').style.display='flex';}
+function closeModal(){document.getElementById('modal').style.display='none';['mT','mB','mU','mC','mF'].forEach(i=>document.getElementById(i).value='');}
+function submitModal(){
+  const p=viewPos(),col=document.getElementById('mCol').value;
+  if(pendingType==='photo'){
+    const f=document.getElementById('mF').files[0],u=document.getElementById('mU').value.trim(),cap=document.getElementById('mC').value;
+    const add=data=>{const it={id:'s'+Date.now(),type:'photo',x:p.x,y:p.y,w:336,h:264,cap,z:++z,...data};items.push(it);board.appendChild(makeEl(it));save();closeModal();};
+    if(f){const r=new FileReader();r.onload=()=>add({data:r.result});r.readAsDataURL(f);} else if(u) add({url:u}); else alert('Choose a file or paste a URL');
+  } else {
+    const it={id:'s'+Date.now(),type:pendingType,x:p.x,y:p.y,w:pendingType==='sticky'?312:480,h:pendingType==='sticky'?168:216,col,t:document.getElementById('mT').value,b:document.getElementById('mB').value,z:++z};
+    items.push(it);board.appendChild(makeEl(it));save();closeModal();
+  }
+}
+board.addEventListener('dragover',e=>e.preventDefault());
+board.addEventListener('drop',e=>{e.preventDefault();const r=board.getBoundingClientRect();
+  [...e.dataTransfer.files].filter(f=>f.type.startsWith('image/')).forEach((f,i)=>{const fr=new FileReader();fr.onload=()=>{
+    const it={id:'s'+Date.now()+i,type:'photo',x:sn(e.clientX-r.left+i*24),y:sn(e.clientY-r.top+i*24),w:336,h:240,cap:f.name.replace(/\.\w+$/,''),data:fr.result,z:++z};
+    items.push(it);board.appendChild(makeEl(it));save();};fr.readAsDataURL(f);});});
+
+function resetBoard(){if(confirm('Reset to the original Survey Brainstorming board? Your edits will be lost.')){items=SEED.map((s,i)=>({...s,id:'s'+i}));sel.clear();save();render();updateBar();}}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();}
+function saveJSON(){download('hog-survey-brainstorm-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(items,null,1),'application/json');}
+function loadJSON(inp){const r=new FileReader();r.onload=()=>{items=JSON.parse(r.result);sel.clear();save();render();updateBar();};r.readAsText(inp.files[0]);}
+
+// ---------- Save to folder ----------
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('hog-survey-mb',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>res(r.result);r.onerror=rej;});
+async function getHandle(){const db=await idb();return new Promise(r=>{const q=db.transaction('h').objectStore('h').get('file');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null);});}
+async function putHandle(h){const db=await idb();db.transaction('h','readwrite').objectStore('h').put(h,'file');}
+async function saveToFolder(){
+  if(!window.showSaveFilePicker){alert('Direct saving needs Chrome, Edge or Arc. Downloading a copy instead.');return saveJSON();}
+  try{
+    let h=await getHandle();
+    if(h && (await h.requestPermission({mode:'readwrite'}))!=='granted') h=null;
+    if(!h){h=await showSaveFilePicker({suggestedName:'hog-survey-brainstorm.json',types:[{description:'Survey Board',accept:{'application/json':['.json']}}]});await putHandle(h);}
+    const w=await h.createWritable();await w.write(JSON.stringify(items,null,1));await w.close();
+    toast('Saved ✔ '+h.name);
+  }catch(e){if(e.name!=='AbortError'){console.error(e);alert('Save failed: '+e.message);}}
+}
+function toast(m){const t=document.createElement('div');t.textContent=m;Object.assign(t.style,{position:'fixed',top:'74px',left:'50%',transform:'translateX(-50%)',background:'#3f6b4f',color:'#fff',padding:'8px 16px',borderRadius:'99px',zIndex:200,font:'600 13px Inter'});document.body.appendChild(t);setTimeout(()=>t.remove(),1800);}
+
+// ---------- draw.io export ----------
+function xa(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'&#xa;');}
+function exportDrawio(){
+  let id=2,cells='';
+  ZONES.forEach(zn=>{cells+=`<mxCell id="${id++}" value="${xa('<b style="font-size:24px">'+zn.title+'</b><br><i>'+zn.sub+'</i>')}" style="rounded=1;arcSize=3;html=1;whiteSpace=wrap;dashed=1;strokeWidth=2;strokeColor=${zn.col};fillColor=none;verticalAlign=top;align=left;spacingLeft=20;spacingTop=10;fontColor=${zn.col};" vertex="1" parent="1"><mxGeometry x="${zn.x}" y="${zn.y-40}" width="${zn.w}" height="${zn.h+40}" as="geometry"/></mxCell>`;});
+  [...items].sort((a,b)=>(a.z||0)-(b.z||0)).forEach(it=>{
+    const fx=`${it.font?'fontFamily='+it.font+';':''}${it.fc?'fontColor='+it.fc+';':''}${it.align?'align='+it.align+';':''}`;
+    if(it.type==='photo'){
+      let s=it.data||it.url||''; if(s.startsWith('data:')) s=s.replace(';base64','');
+      cells+=`<mxCell id="${id++}" value="${xa(fhtml(it,'cap'))}" style="shape=image;html=1;imageAspect=0;aspect=fixed;verticalLabelPosition=bottom;verticalAlign=top;fontStyle=2;fontSize=${it.fs||14};${fx}image=${s};" vertex="1" parent="1"><mxGeometry x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h-30}" as="geometry"/></mxCell>`;
+    } else if(it.type==='sticky'){
+      cells+=`<mxCell id="${id++}" value="${xa(fhtml(it,'b'))}" style="shape=note;size=16;html=1;whiteSpace=wrap;fillColor=${it.bg||'#fde68a'};strokeColor=${it.col||'#e5b84a'};strokeWidth=2;fontSize=${it.fs||18};fontStyle=${it.bold?3:2};rotation=-1.2;${fx}" vertex="1" parent="1"><mxGeometry x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" as="geometry"/></mxCell>`;
+    } else {
+      const v=xa(`<b style="font-size:${it.tfs||15}px">${fhtml(it,'t')}</b><br>${it.bold?'<b>':''}${fhtml(it,'b')}${it.bold?'</b>':''}`);
+      cells+=`<mxCell id="${id++}" value="${v}" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=12;fillColor=${it.bg||'#fffdf8'};strokeColor=${it.col||'#c8643b'};strokeWidth=3;shadow=1;fontSize=${it.fs||12.5};${fx}" vertex="1" parent="1"><mxGeometry x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" as="geometry"/></mxCell>`;
+    }
+  });
+  const xml=`<mxfile host="app.diagrams.net"><diagram id="hog-survey-brainstorm" name="HoG Survey Brainstorm"><mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" connect="1" arrows="1" page="0" background="#F7F1E8"><root><mxCell id="0"/><mxCell id="1" parent="0"/>${cells}</root></mxGraphModel></diagram></mxfile>`;
+  download('House of Growth - Survey Brainstorm.drawio',xml,'application/xml');
+}
+
+document.getElementById('snapBtn').textContent=snap?'▦ Snap: on':'▢ Snap: off';
+render();
+</script>
+</body>
+</html>

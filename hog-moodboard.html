@@ -74,13 +74,7 @@
     <button class="btn" onclick="openModal('sticky')">+ Sticky</button>
     <button class="btn" onclick="openModal('photo')">+ Image</button>
     <button class="btn" id="snapBtn" onclick="toggleSnap()" title="Snap cards to a 24px grid">▦ Snap: on</button>
-    <button class="btn" onclick="resetBoard()">↺ Reset</button>
     <button class="btn" id="syncBtn" onclick="configureSheetSync()" title="Connect a Google Sheet Web App URL for bi-directional sync">☁️ Sheet</button>
-    <button class="btn primary" onclick="saveToFolder()" title="Saves hog-moodboard.json into your House Of Growth folder (pick it once)">💾 Save</button>
-    <button class="btn" onclick="saveJSON()" title="Download a copy to share with your friend">⬇ Export (.json)</button>
-    <button class="btn" onclick="document.getElementById('loadf').click()">⬆ Load board</button>
-    <input type="file" id="loadf" accept=".json" hidden onchange="loadJSON(this)">
-    <button class="btn drawio" onclick="exportDrawio()">Export to draw.io</button>
   </div>
 </header>
 <div id="wrap"><div id="board"></div></div>
